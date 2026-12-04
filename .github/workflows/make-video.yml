@@ -1,0 +1,90 @@
+name: Make video
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "TRENDING (pull new titles) / SAMPLES / DIAGNOSE / blank = next pending title"
+        required: false
+        default: ""
+      upload:
+        description: "Upload to YouTube as PRIVATE (scheduled)"
+        type: boolean
+        default: true
+  push:
+    branches: [main]
+    paths: ["triggers/run.txt"]
+  schedule:
+    - cron: "0 3 * * *"     # every day 8 AM Pakistan time: make the next queued title's video
+    - cron: "0 14 * * 1,4"  # Mon/Thu 7 PM Pakistan time: pull fresh trending titles from TMDB
+
+permissions:
+  contents: write
+
+concurrency:
+  group: make-video
+  cancel-in-progress: false
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: System packages and fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          mkdir -p ~/.fonts
+          curl -sSL -o ~/.fonts/Anton-Regular.ttf https://github.com/google/fonts/raw/main/ofl/anton/Anton-Regular.ttf
+          fc-cache -f
+
+      - run: pip install -r requirements.txt
+
+      - name: Make video
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          ZERNIO_YOUTUBE_ACCOUNT_ID: ${{ vars.ZERNIO_YOUTUBE_ACCOUNT_ID }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          VOICE: ${{ vars.VOICE || 'en-US-ChristopherNeural' }}
+          GEMINI_VOICE: ${{ vars.GEMINI_VOICE || 'Puck' }}
+          TTS_ENGINE: ${{ vars.TTS_ENGINE || 'gemini' }}
+          UPLOAD: ${{ github.event_name != 'workflow_dispatch' && 'true' || inputs.upload }}
+        run: |
+          set -o pipefail
+          mkdir -p logs
+          TOPIC="${{ inputs.topic }}"
+          if [ "${{ github.event_name }}" = "push" ]; then TOPIC="$(head -n1 triggers/run.txt | sed 's/^#.*//')"; fi
+          if [ "${{ github.event.schedule }}" = "0 14 * * 1,4" ]; then TOPIC="TRENDING"; fi
+          python -u -m cj.main --topic "$TOPIC" 2>&1 | tee logs/last-run.log
+
+      - name: Keep the video for 14 days (download from this run)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: video
+          path: |
+            work/*/video.mp4
+            work/*/thumbnail.jpg
+            work/*/script.json
+          retention-days: 14
+          if-no-files-found: ignore
+
+      - name: Save review files, topic status and log
+        if: always()
+        run: |
+          echo "result: ${{ job.status }} | $(date -u)" >> logs/last-run.log || true
+          git config user.name "cj-bot"
+          git config user.email "cj-bot@users.noreply.github.com"
+          for p in output topics.csv logs cache samples research; do [ -e "$p" ] && git add "$p"; done
+          git commit -m "Video: $(ls -t output | head -1)" || echo "nothing to commit"
+          git pull --rebase -q && git push

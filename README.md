@@ -1,0 +1,50 @@
+# Drama & Cinema Junction: automatic movie/show breakdown pipeline
+
+Har video khud trending movie/show chunta hai (TMDB se), Gemini se spoiler-light script likhta hai, Gemini/edge-tts
+se English awaaz banata hai, aur visuals sirf **TMDB ki official poster/backdrop stills** (jo press/editorial use
+ke liye hoti hain) + Pixabay ki generic cinema b-roll (red carpet, theatre seats, popcorn) se banata hai. Phir
+Zernio ke zariye YouTube par **PRIVATE** upload hoti hai, scheduled taake aap release se pehle check kar sakein.
+Is mein Claude ke credits nahi lagte - sab kuch GitHub Actions par khud chalta hai.
+
+## Yeh pipeline jaan-boojh kar asal film/show ki footage use NAHI karti
+Kisi bhi movie ya series ke scenes nikal kar (chahe YouTube se ho ya kahin aur se) use karna copyright issue hai -
+channel badalne ya "creative compilation" kehne se yeh khatam nahi hota, aur YouTube ka Content ID aise clips ko
+pakad leta hai. Is liye yeh design jaan-boojh kar alag hai:
+- **Sirf TMDB ki official poster/backdrop images** use hoti hain - wahi images jo entertainment news sites aur
+  review channels har roz legally use karte hain.
+- **Koi trailer download nahi hota**, koi scene extraction nahi.
+- Script sirf TMDB ke official synopsis/cast/rating se likha jata hai, apne alfaz mein, pehle act se aage spoiler
+  nahi deta.
+- Yeh format (poster + narration + hype) wahi hai jo bade "movie buzz" / "should you watch this" channels use
+  karte hain - aur yeh scale bhi hota hai kyunki kisi bhi footage download ki zaroorat nahi.
+
+**Risk zero nahi hai** (koi bhi automated content pipeline ka nahi hota), lekin yahan koi movie/show footage ya
+trailer kabhi download nahi hoti, is liye Content ID strike ka practically koi raasta nahi banta.
+
+## Kaise chalta hai
+- Khud: har roz subah 8 baje (Pakistan time) `topics.csv` ka agla `pending` title bana deta hai.
+- Har Mon/Thu shaam 7 baje: TMDB se is hafte ki trending movies/shows khud dhoond kar `topics.csv` mein daal deta hai
+  (sirf wahi jo kam az kam {MIN_VOTE_COUNT} logon ne rate ki ho - random/obscure titles skip ho jate hain).
+- Manual: GitHub > Actions > **Make video** > Run workflow (topic khali chhorein, ya `TRENDING`/`SAMPLES`/`DIAGNOSE` likhein).
+
+## Review
+- `output/<date>-<title>/REVIEW.md`: script, title, description, YouTube private link
+- `facts.md`: TMDB se li gayi facts (spot-check karne ke liye)
+- Video download: Actions run > Artifacts > `video` (14 din)
+
+## Secrets (Settings > Secrets and variables > Actions)
+`GEMINI_API_KEY`, `PIXABAY_API_KEY`, `TMDB_API_KEY`, `ZERNIO_API_KEY`
+
+- TMDB key free hai: themoviedb.org par account banayein, Settings > API se "API Key (v3 auth)" le lein.
+- Pixabay key bhi free hai: pixabay.com/api/docs se.
+
+Optional variables: `VOICE` (default `en-US-ChristopherNeural`), `GEMINI_VOICE` (default `Puck`), `GEMINI_MODEL`,
+`ZERNIO_YOUTUBE_ACCOUNT_ID`, `MIN_VOTE_COUNT` (default 50), `TRENDING_TAKE` (default 6).
+
+## Music
+`assets/music/` mein YouTube Audio Library se download ki hui background music (.mp3) daal dein. Pipeline har
+video mein halki awaaz mein ek track laga degi.
+
+## Manually ek specific movie/show add karna
+`topics.csv` mein naya row add karein: `id,title,tmdb_id,media_type,pending,,` - `tmdb_id` aur `media_type`
+(`movie` ya `tv`) themoviedb.org par uss title ki page ke URL se mil jayenge.
