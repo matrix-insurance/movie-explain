@@ -1,2 +1,48 @@
-trending: added ['The Man with the Bag (movie, TMDB 1137888)', 'Whalefall (movie, TMDB 1255833)', 'Spider-Man: Brand New Day (movie, TMDB 969681)', 'The Odyssey (movie, TMDB 1368337)', 'Clayface (movie, TMDB 1400940)', 'Blade Runner 2099 (tv, TMDB 171802)']
-result: success | Fri Dec  4 23:14:44 UTC 2026
+Fetching TMDB details: The Man with the Bag
+Writing script for: The Man with the Bag
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (18695 chars)
+Review pass 1 (words=1117)
+  [gemini] gemini-3.8-flash ok (19460 chars)
+  [gemini] gemini-3.8-flash ok (1280 chars)
+  title 100 The Man with the Bag: Full Movie Review  issues=['no-number']
+  title  92 The Man with the Bag Review: Arnold Is BACK  issues=['mobile', 'no-number']
+  title  90 The Man with the Bag Review: Is It Worth Watching?  issues=['mobile', 'no-number']
+Final words: 1200 sections: 7
+  voice s0: gemini gemini-3.8-flash-tts (Puck)
+  voice s0: 59.9s
+  voice s1: gemini gemini-3.8-flash-tts (Puck)
+  voice s1: 60.7s
+  voice s2: gemini gemini-3.8-flash-tts (Puck)
+  voice s2: 66.5s
+  voice s3: gemini gemini-3.8-flash-tts (Puck)
+  voice s3: 66.6s
+  voice s4: gemini gemini-3.8-flash-tts (Puck)
+  voice s4: 61.7s
+  voice s5: gemini gemini-3.8-flash-tts (Puck)
+  voice s5: 54.9s
+  voice s6: gemini gemini-3.8-flash-tts (Puck)
+  voice s6: 53.5s
+  aligning captions (whisper)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  visuals s0: 12 beats
+  visuals s1: 14 beats
+  visuals s2: 14 beats
+  visuals s3: 14 beats
+  visuals s4: 13 beats
+  visuals s5: 14 beats
+  visuals s6: 13 beats
+  [gemini] gemini-3.8-flash ok (502 chars)
+  short 60-97s hook=40 When Santa Hires a Criminal Mastermind
+  short 187-230s hook=39 Why Arnold Schwarzenegger's Santa Film Works
+  short0: 44.5s
+   gemini-3.8-flash-tts: suspicious pace 32 wpm
+  short1: 52.0s
+Uploading media to Zernio
+Zernio post: 6b134f0dfbfc41ff999bb8b5
+Uploading media to Zernio
+Zernio post: 6b13504b882066af81d18e8e
+Uploading media to Zernio
+Zernio post: 6b135184c8a2411359c76097
+DONE The Man with the Bag: Full Movie Review None
+result: success | Fri Dec  4 23:54:40 UTC 2026
