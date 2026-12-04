@@ -14,12 +14,24 @@ IMG = "https://image.tmdb.org/t/p"
 
 
 def _key():
-    return config.env("TMDB_API_KEY")
+    return config.env("TMDB_API_KEY").strip()
 
 
 def _get(path, **params):
-    params["api_key"] = _key()
-    r = requests.get(f"{API}{path}", params=params, timeout=40)
+    """Accepts either TMDB key type: the short v3 'API Key' (query param) or the long v4
+    'API Read Access Token' (JWT-looking, used as a Bearer header) - whichever the secret holds."""
+    key = _key()
+    headers = {}
+    if key.count(".") == 2 and len(key) > 100:  # looks like a v4 JWT read-access token
+        headers["Authorization"] = f"Bearer {key}"
+    else:
+        params["api_key"] = key
+    r = requests.get(f"{API}{path}", params=params, headers=headers, timeout=40)
+    if r.status_code == 401:
+        raise SystemExit(
+            "TMDB rejected the API key (401 Unauthorized). Check the TMDB_API_KEY secret: it must be the "
+            "'API Key (v3 auth)' or the 'API Read Access Token (v4 auth)' from themoviedb.org > Settings > API, "
+            "copied with no extra spaces/quotes.")
     r.raise_for_status()
     return r.json()
 
