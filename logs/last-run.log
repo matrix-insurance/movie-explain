@@ -1,48 +1,61 @@
-Fetching TMDB details: The Man with the Bag
-Writing script for: The Man with the Bag
+Fetching TMDB details: Whalefall
+Writing script for: Whalefall
 Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
-  [gemini] gemini-3.8-flash ok (18695 chars)
-Review pass 1 (words=1117)
-  [gemini] gemini-3.8-flash ok (19460 chars)
-  [gemini] gemini-3.8-flash ok (1280 chars)
-  title 100 The Man with the Bag: Full Movie Review  issues=['no-number']
-  title  92 The Man with the Bag Review: Arnold Is BACK  issues=['mobile', 'no-number']
-  title  90 The Man with the Bag Review: Is It Worth Watching?  issues=['mobile', 'no-number']
-Final words: 1200 sections: 7
+  [gemini] gemini-3.8-flash ok (14529 chars)
+Review pass 1 (words=1056)
+  [gemini] gemini-3.8-flash ok (18937 chars)
+  [gemini] gemini-3.8-flash ok (1267 chars)
+  title 104 Whalefall Movie Breakdown: The 60-Minute Clock  issues=['mobile']
+  title  86 Whalefall Movie Review: Why Everyone Is Watching  issues=['mobile', 'no-number']
+  title  86 Whalefall Movie Review: Claustrophobic Survival  issues=['mobile', 'no-number']
+Final words: 1211 sections: 7
   voice s0: gemini gemini-3.8-flash-tts (Puck)
-  voice s0: 59.9s
+  voice s0: 70.8s
   voice s1: gemini gemini-3.8-flash-tts (Puck)
-  voice s1: 60.7s
+  voice s1: 64.7s
   voice s2: gemini gemini-3.8-flash-tts (Puck)
-  voice s2: 66.5s
+  voice s2: 54.7s
   voice s3: gemini gemini-3.8-flash-tts (Puck)
-  voice s3: 66.6s
+  voice s3: 63.5s
   voice s4: gemini gemini-3.8-flash-tts (Puck)
-  voice s4: 61.7s
+  voice s4: 60.6s
   voice s5: gemini gemini-3.8-flash-tts (Puck)
-  voice s5: 54.9s
+  voice s5: 63.1s
   voice s6: gemini gemini-3.8-flash-tts (Puck)
-  voice s6: 53.5s
+  voice s6: 48.9s
   aligning captions (whisper)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  visuals s0: 12 beats
+  visuals s0: 14 beats
   visuals s1: 14 beats
   visuals s2: 14 beats
-  visuals s3: 14 beats
-  visuals s4: 13 beats
-  visuals s5: 14 beats
-  visuals s6: 13 beats
-  [gemini] gemini-3.8-flash ok (502 chars)
-  short 60-97s hook=40 When Santa Hires a Criminal Mastermind
-  short 187-230s hook=39 Why Arnold Schwarzenegger's Santa Film Works
-  short0: 44.5s
-   gemini-3.8-flash-tts: suspicious pace 32 wpm
-  short1: 52.0s
+  visuals s3: 15 beats
+  visuals s4: 14 beats
+  visuals s5: 13 beats
+  visuals s6: 12 beats
+  [gemini] gemini-3.8-flash ok (492 chars)
+  short 28-70s hook=35 Trapped Inside a Sperm Whale
+  short 71-111s hook=42 60 Minutes of Air Inside a Whale
+  short0: 49.0s
+   gemini-3.8-flash-tts: suspicious pace 70 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 107 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 107 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+   gemini-3.8-flash-tts: suspicious pace 68 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 107 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 31 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 31 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 100 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
+  short1: 48.8s
 Uploading media to Zernio
-Zernio post: 6b134f0dfbfc41ff999bb8b5
+Zernio post: 6b13feb1ca10a57d8c39ba92
 Uploading media to Zernio
-Zernio post: 6b13504b882066af81d18e8e
+Zernio post: 6b13ffec23bbcabaccd0c30a
 Uploading media to Zernio
-Zernio post: 6b135184c8a2411359c76097
-DONE The Man with the Bag: Full Movie Review None
-result: success | Fri Dec  4 23:54:40 UTC 2026
+Zernio post: 6b14012026a4899aacbfcf6b
+DONE Whalefall Movie Breakdown: The 60-Minute Clock None
+result: success | Sat Dec  5 12:23:55 UTC 2026
