@@ -1,48 +1,75 @@
-Fetching TMDB details: Spider-Man: Brand New Day
-Writing script for: Spider-Man: Brand New Day
+Fetching TMDB details: The Odyssey
+Writing script for: The Odyssey
 Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
-  [gemini] gemini-3.8-flash ok (14761 chars)
-Review pass 1 (words=1015)
-  [gemini] gemini-3.8-flash ok (19112 chars)
-  [gemini] gemini-3.8-flash ok (1211 chars)
-  title 106 Spider-Man: Brand New Day Full Breakdown  issues=['no-number']
-  title  94 Spider-Man: Brand New Day Breakdown: The New Threat  issues=['mobile', 'no-number']
-  title  92 Spider-Man: Brand New Day Breakdown: Why Watch  issues=['mobile', 'no-number']
-Final words: 1176 sections: 7
+  [gemini] gemini-3.8-flash ok (17963 chars)
+Review pass 1 (words=1115)
+  [gemini] gemini-3.8-flash ok (18654 chars)
+  [gemini] gemini-3.8-flash ok (1298 chars)
+  title 102 The Odyssey: Christopher Nolan Review  issues=['no-number']
+  title  90 The Odyssey Christopher Nolan Review Breakdown  issues=['mobile', 'no-number']
+  title  90 The Odyssey Movie Review: Christopher Nolan  issues=['mobile', 'no-number']
+Final words: 1238 sections: 7
   voice s0: gemini gemini-3.8-flash-tts (Puck)
-  voice s0: 58.1s
+  voice s0: 62.8s
   voice s1: gemini gemini-3.8-flash-tts (Puck)
-  voice s1: 90.1s
+  voice s1: 69.7s
   voice s2: gemini gemini-3.8-flash-tts (Puck)
-  voice s2: 62.5s
+  voice s2: 68.0s
   voice s3: gemini gemini-3.8-flash-tts (Puck)
-  voice s3: 61.7s
-  voice s4: gemini gemini-3.8-flash-tts (Puck)
-  voice s4: 62.2s
-  voice s5: gemini gemini-3.8-flash-tts (Puck)
-  voice s5: 60.4s
-  voice s6: gemini gemini-3.8-flash-tts (Puck)
-  voice s6: 52.8s
+  voice s3: 67.0s
+  voice s4: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s4: 81.1s
+  voice s5: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s5: 77.8s
+  voice s6: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s6: 58.0s
   aligning captions (whisper)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  visuals s0: 12 beats
-  visuals s1: 18 beats
-  visuals s2: 16 beats
-  visuals s3: 16 beats
-  visuals s4: 14 beats
-  visuals s5: 14 beats
-  visuals s6: 11 beats
-  [gemini] gemini-3.8-flash ok (516 chars)
-  short 90-131s hook=40 Peter Parker's Darkest Reality in Brand New Day
-  short 154-195s hook=39 Spider-Man's Terrifying Invisible Villain
-   gemini-3.8-flash-tts: suspicious pace 78 wpm
-  short0: 49.8s
-  short1: 48.4s
+  visuals s0: 13 beats
+  visuals s1: 15 beats
+  visuals s2: 15 beats
+  visuals s3: 13 beats
+  visuals s4: 16 beats
+  visuals s5: 15 beats
+  visuals s6: 12 beats
+  [gemini] gemini-3.8-flash ok (620 chars)
+  short 22-62s hook=40 Christopher Nolan’s Ancient War Epic Is Finally Here
+  short 63-106s hook=42 How Christopher Nolan Filmed The Odyssey With Real Ships
+   gemini-3.8-flash-tts: suspicious pace 33 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 103 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 107 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 64 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 64 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 99 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
+   gemini-3.8-flash-tts: suspicious pace 30 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 44 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 55 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 55 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 103 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 34 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 34 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 106 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 102 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  short hook tts fallback: Gemini TTS failed: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  short0: 46.2s
+   gemini-3.8-flash-lite-tts: suspicious pace 24 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 24 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 31 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 31 wpm
+  short1: 51.8s
 Uploading media to Zernio
-Zernio post: 6b153041b2ce002f70ecec18
+Zernio post: 6b15518c48d111e03a99d7b6
 Uploading media to Zernio
-Zernio post: 6b15317b59e90efee5e93d22
+Zernio post: 6b1552c72a1b8b6714583094
 Uploading media to Zernio
-Zernio post: 6b1532b18f29c8d4b9e86e44
-DONE Spider-Man: Brand New Day Full Breakdown None
-result: success | Sun Dec  6 10:07:37 UTC 2026
+Zernio post: 6b1553fde15f36ecb6395551
+DONE The Odyssey: Christopher Nolan Review None
+result: success | Sun Dec  6 12:29:42 UTC 2026
