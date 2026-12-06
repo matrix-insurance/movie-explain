@@ -1,5 +1,14 @@
 # Drama & Cinema Junction: automatic movie/show breakdown pipeline
 
+## Visual style: Swiss Motion Graphics
+Hook/stat/verdict cards aur poster frame ab **Swiss Motion Graphics** (International Typographic
+Style) ki grammar mein bante hain - 12-column grid, bas EK signal color (red), flush-left giant
+numerals (rating), grid rules, aur snap/wipe-in motion (fade nahi). Poster/backdrop ek "spread" mein
+dikhti hai: left column par chhota caption + signal rule, right column par asal TMDB image - yeh
+Lemo-Opuscar library ke 99 styles mein se is channel (text-heavy movie buzz/verdict content) ke
+liye best fit tha. Thumbnail bhi isi grid grammar se banta hai: giant rating number + bold title +
+poster crop, ek designed layout, plain stroked-text wale purane style ki jagah.
+
 Har video khud trending movie/show chunta hai (TMDB se), Gemini se spoiler-light script likhta hai, Gemini/edge-tts
 se English awaaz banata hai, aur visuals sirf **TMDB ki official poster/backdrop stills** (jo press/editorial use
 ke liye hoti hain) + Pixabay ki generic cinema b-roll (red carpet, theatre seats, popcorn) se banata hai. Phir

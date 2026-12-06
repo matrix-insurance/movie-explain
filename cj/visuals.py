@@ -1,18 +1,31 @@
-"""Visual beats: TMDB official poster/backdrop stills (the title itself), Pixabay stock video/photos
-(generic cinema-vibe filler only, never the film's own scenes), and stat/title cards."""
+"""Visual beats, in the grammar of "Swiss Motion Graphics" (International Typographic Style in
+motion): a modular 12-column grid, one neo-grotesque typeface, ONE signal colour, flush-left giant
+numerals next to tiny technical notes, grid rules, and snap/wipe entrances instead of fades.
+Picked (from the Lemo-Opuscar style library) as the best fit for a text-heavy movie/show "hook -
+stat - verdict" breakdown channel. TMDB official poster/backdrop stills (the title itself) sit as
+the grid's "artifact" half of a spread; Pixabay stock video/photo is generic cinema-vibe filler
+only - never the film's own scenes."""
 import hashlib
 import re
 import subprocess
 from pathlib import Path
 
+import numpy as np
 import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import config, tmdb
 
 W, H, FPS = config.W, config.H, config.FPS
+M, GUT, COLS = config.MARGIN, config.GUTTER, config.GRID_COLS
+COL_W = (W - 2 * M - (COLS - 1) * GUT) / COLS
 X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
 FALLBACK_QUERIES = ["movie theater", "cinema lights", "red carpet", "popcorn", "film reel", "city skyline night"]
+
+
+def col_x(i):
+    """Left edge in px of grid column i (0-indexed, 0..COLS)."""
+    return M + i * (COL_W + GUT)
 
 
 class Stock:
@@ -94,6 +107,10 @@ def _font(size, head=True):
     return ImageFont.truetype(path, size)
 
 
+def _mono(size):
+    return ImageFont.truetype(config.first_existing(config.MONO_FONT_CANDIDATES), size)
+
+
 def _fit_lines(draw, text, font_fn, max_w, start_size, min_size=40, max_lines=3):
     size = start_size
     while size >= min_size:
@@ -113,73 +130,148 @@ def _fit_lines(draw, text, font_fn, max_w, start_size, min_size=40, max_lines=3)
     return font_fn(min_size), lines
 
 
-def _bg():
-    img = Image.new("RGB", (W, H), config.NAVY)
+def _grid_bg(signal_bar=True):
+    """Flat ink page with faint grid rules - the Swiss grammar's base (no gradients, no glow)."""
+    img = Image.new("RGB", (W, H), config.INK)
     d = ImageDraw.Draw(img)
-    for y in range(H):
-        t = y / H
-        c = tuple(int(a + (b - a) * t) for a, b in zip((24, 12, 24), (10, 5, 10)))
-        d.line([(0, y), (W, y)], fill=c)
-    return img
+    for i in range(COLS + 1):
+        x = col_x(i) if i < COLS else col_x(COLS - 1) + COL_W
+        d.line([(x, 0), (x, H)], fill=config.GRID_LINE, width=1)
+    d.line([(0, M), (W, M)], fill=config.GRID_LINE, width=1)
+    d.line([(0, H - M), (W, H - M)], fill=config.GRID_LINE, width=1)
+    if signal_bar:
+        d.rectangle([0, 0, 10, H], fill=config.SIGNAL)
+    return img, d
 
 
-def _draw_center(d, text, font, y_top, fill, **kw):
-    l, t, r, b = d.textbbox((0, 0), text, font=font, stroke_width=kw.get("stroke_width", 0))
-    d.text(((W - (r - l)) / 2 - l, y_top - t), text, font=font, fill=fill, **kw)
-    return y_top + (b - t)
+def _optical_left(d, text, font, x):
+    """Giant numerals/headlines sit optically flush-left: subtract the glyph's own left bearing."""
+    l, _, _, _ = d.textbbox((0, 0), text, font=font)
+    return x - l
+
+
+def _caption_row(d, text, x, y, color=None):
+    """A small technical note with a 1px rule above it, as the style's caption rows."""
+    f = _mono(28)
+    d.line([(x, y), (x + 360, y)], fill=config.GRID_LINE, width=1)
+    d.text((x, y + 10), text.upper(), font=f, fill=color or config.GREY)
+    return y + 10 + 34
 
 
 def stat_card(beat, out_png):
-    img = _bg()
-    d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, 24, H], fill=config.RED)
+    """Extreme scale contrast: a giant numeral flush-left in the signal colour, next to a tiny
+    technical note - the style's native "snap = beat" move for a rating/verdict figure."""
+    img, d = _grid_bg()
     big = beat.get("big", "")
-    font, _ = _fit_lines(d, big, lambda s: _font(s), W - 300, 280, 110, 1)
-    lf, llines = _fit_lines(d, beat.get("label", ""), lambda s: _font(s, head=False), W - 420, 64, 40, 2)
-    bl, bt, br, bb = d.textbbox((0, 0), big, font=font)
-    big_h = bb - bt
-    line_h = [d.textbbox((0, 0), l, font=lf)[3] - d.textbbox((0, 0), l, font=lf)[1] for l in llines]
-    block = big_h + 60 + sum(line_h) + 18 * (len(llines) - 1)
-    y = max(90, (860 - block) / 2)
-    y = _draw_center(d, big, font, y, config.GOLD, stroke_width=3, stroke_fill="#000000")
-    y += 60
-    for l, h in zip(llines, line_h):
-        _draw_center(d, l, lf, y, config.WHITE)
-        y += h + 18
+    font, _ = _fit_lines(d, big, lambda s: _font(s), W - 2 * M - 260, 420, 140, 1)
+    x0 = col_x(0)
+    y0 = M + 90
+    d.text((_optical_left(d, big, font, x0), y0), big, font=font, fill=config.SIGNAL)
+    bb = d.textbbox((x0, y0), big, font=font)
+    y = bb[3] + 56
+    lf, llines = _fit_lines(d, beat.get("label", ""), lambda s: _font(s, head=False), W - 2 * M - 400, 58, 36, 2)
+    for l in llines:
+        d.text((x0, y), l, font=lf, fill=config.WHITE)
+        y += lf.size + 14
     if beat.get("source"):
-        sf = _font(30, head=False)
-        _draw_center(d, "Source: " + beat["source"], sf, min(y + 30, 880), config.GREY)
+        _caption_row(d, "SOURCE: " + beat["source"], x0, y + 24)
+    _caption_row(d, "DATA POINT", col_x(COLS - 2), H - M - 48)
     img.save(out_png)
 
 
 def title_card(beat, out_png):
-    img = _bg()
-    d = ImageDraw.Draw(img)
+    """A bold flush-left headline on the grid, one signal-colour rule marking it as a chapter
+    card - the style's "programme" move, never centred, never glowing."""
+    img, d = _grid_bg()
     text = beat.get("text", "").upper()
-    font, lines = _fit_lines(d, text, lambda s: _font(s), W - 360, 170, 80, 3)
-    total = len(lines) * (font.size + 16)
-    y = (860 - total) / 2 + 40
-    bar_y = y - 50
-    d.rectangle([(W - 220) / 2, bar_y, (W + 220) / 2, bar_y + 14], fill=config.RED)
+    x0 = col_x(0)
+    font, lines = _fit_lines(d, text, lambda s: _font(s), W - 2 * M - 160, 160, 72, 3)
+    total_h = len(lines) * (font.size + 14)
+    y = (H - total_h) / 2
+    d.rectangle([x0, y - 44, x0 + 160, y - 32], fill=config.SIGNAL)
     for l in lines:
-        tw = d.textlength(l, font=font)
-        d.text(((W - tw) / 2, y), l, font=font, fill=config.WHITE)
-        y += font.size + 16
+        d.text((_optical_left(d, l, font, x0), y), l, font=font, fill=config.WHITE)
+        y += font.size + 14
+    _caption_row(d, "CHAPTER", x0, y + 30)
     img.save(out_png)
 
 
 def _caption_poster(img_path, caption, out_png):
-    """Overlay a thin gradient + optional small on-screen label on a poster/backdrop still."""
+    """A small on-screen label over a poster/backdrop still, set like a museum-label caption row
+    rather than a lower-third bar."""
     img = Image.open(img_path).convert("RGB")
     if caption:
         d = ImageDraw.Draw(img)
-        f = _font(min(54, img.width // 20), head=False)
-        pad = 24
-        tw = d.textlength(caption.upper(), font=f)
-        d.rectangle([pad - 12, img.height - 120, pad + tw + 12, img.height - 60], fill=(0, 0, 0))
-        d.text((pad, img.height - 112), caption.upper(), font=f, fill=config.GOLD)
+        f = _mono(min(34, img.width // 32))
+        pad = 22
+        d.rectangle([pad - 10, img.height - 70, pad + d.textlength(caption.upper(), font=f) + 20, img.height - 28],
+                   fill=(17, 17, 17))
+        d.line([(pad - 10, img.height - 70), (pad + 60, img.height - 70)], fill=config.SIGNAL, width=3)
+        d.text((pad, img.height - 60), caption.upper(), font=f, fill=config.WHITE)
     img.save(out_png, quality=92)
     return out_png
+
+
+def _spread_poster(img_path, caption, out_png, left_w=None):
+    """The grid's "spread" move: a left programme page (ink, a thin technical note, the signal
+    rule) and a right artifact page (the actual poster/backdrop still) - so the title's own art
+    sits inside the grid system instead of filling the frame edge to edge."""
+    left_cols = 3
+    left_w = left_w if left_w is not None else int(col_x(left_cols) - GUT / 2)
+    img = Image.new("RGB", (W, H), config.INK)
+    art = Image.open(img_path).convert("RGB")
+    art_w, art_h = W - left_w, H
+    scale = max(art_w / art.width, art_h / art.height)
+    art = art.resize((int(art.width * scale) + 1, int(art.height * scale) + 1))
+    cl = (art.width - art_w) // 2
+    ct = (art.height - art_h) // 2
+    art = art.crop((cl, ct, cl + art_w, ct + art_h))
+    img.paste(art, (left_w, 0))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 10, H], fill=config.SIGNAL)
+    d.line([(left_w, 0), (left_w, H)], fill=config.SIGNAL, width=3)
+    for i in range(left_cols + 1):
+        x = col_x(i) if i <= left_cols else left_w
+        d.line([(x, 0), (x, H)], fill=config.GRID_LINE, width=1)
+    if caption:
+        f, lines = _fit_lines(d, caption.upper(), lambda s: _font(s, head=False), left_w - M - 20, 52, 30, 4)
+        y = H / 2 - len(lines) * (f.size + 10) / 2
+        for l in lines:
+            d.text((col_x(0), y), l, font=f, fill=config.WHITE)
+            y += f.size + 10
+    _caption_row(d, "ON SCREEN", col_x(0), H - M - 48)
+    img.save(out_png, quality=92)
+    return out_png
+
+
+def _wipe_reveal(build_frame, frames, out_mp4: Path, wipe_frames=10):
+    """The style's entrance grammar: a hard vertical wipe-reveal (never a fade), landing on the
+    beat, then a held frame. build_frame(revealed_frac) -> PIL.Image at that reveal fraction."""
+    proc = subprocess.Popen(
+        ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+         "-i", "-", *X264, str(out_mp4)], stdin=subprocess.PIPE)
+    try:
+        n = min(wipe_frames, max(1, frames - 1))
+        for i in range(frames):
+            frac = min(1.0, (i + 1) / n) if i < n else 1.0
+            img = build_frame(frac)
+            proc.stdin.write(np.asarray(img.convert("RGB"), dtype=np.uint8).tobytes())
+    finally:
+        proc.stdin.close()
+        proc.wait()
+
+
+def _wipe_mask_compose(base: Image.Image, full: Image.Image, frac: float, x0: int):
+    """Reveal `full` over `base` with a hard-edged vertical wipe moving left-to-right from x0 -
+    a knife-edge, not a crossfade, per the style's motion rules."""
+    if frac >= 1.0:
+        return full
+    out = base.copy()
+    reveal_w = int((W - x0) * max(0.0, frac))
+    if reveal_w > 0:
+        box = full.crop((x0, 0, x0 + reveal_w, H))
+        out.paste(box, (x0, 0))
+    return out
 
 
 def render_beat(beat, dur, out_mp4: Path, stock: Stock, poster: "tmdb.Poster", posters, backdrops, tmp: Path):
@@ -194,36 +286,33 @@ def render_beat(beat, dur, out_mp4: Path, stock: Stock, poster: "tmdb.Poster", p
             pool = pool or posters or backdrops
             path = poster.pick_unused(pool)
             labeled = tmp / (out_mp4.stem + "_poster.jpg")
-            _caption_poster(path, beat.get("caption", ""), labeled)
-            _ken_burns(labeled, frames, out_mp4)
+            crop_left = int(col_x(3) - config.GUTTER / 2)
+            _spread_poster(path, beat.get("caption", ""), labeled, crop_left)
+            _ken_burns_spread(labeled, crop_left, frames, out_mp4, tmp / (out_mp4.stem + "_art.jpg"))
             return
         except Exception as e:
             print("  poster failed, using stock:", e)
             beat = {"type": "stock", "query": "cinema lights"}
             t = "stock"
     if t in ("stat", "title"):
-        png = tmp / (out_mp4.stem + ".png")
-        (stat_card if t == "stat" else title_card)(beat, png)
-        _punch_in(png, frames, out_mp4)
+        base_img, _ = _grid_bg(signal_bar=(t == "title"))
+        full_png = tmp / (out_mp4.stem + "_full.png")
+        (stat_card if t == "stat" else title_card)(beat, full_png)
+        full_img = Image.open(full_png).convert("RGB")
+        x0 = int(col_x(0))
+        _wipe_reveal(lambda frac: _wipe_mask_compose(base_img, full_img, frac, x0), frames, out_mp4)
         return
     path, kind = stock.get(beat.get("query", "movie theater"))
     if kind == "photo":
         _ken_burns(path, frames, out_mp4)
     else:
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(path),
-                        "-vf", f"{vf_cover},fps={FPS},eq=brightness=-0.03:saturation=1.05",
+                        "-vf", f"{vf_cover},fps={FPS},eq=brightness=-0.08:saturation=0.15",  # near-mono, SIGNAL stays the one colour
                         "-frames:v", str(frames), *X264, str(out_mp4)], check=True)
 
 
-def _punch_in(img_path, frames, out_mp4):
-    z = "if(lte(on,8),1.22-0.22*on/8,1+0.0005*(on-8))"
-    vf = (f"scale={W * 2}:{H * 2},zoompan=z='{z}':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-          f":s={W}x{H}:fps={FPS},setsar=1")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(img_path), "-vf", vf,
-                    "-frames:v", str(frames), *X264, str(out_mp4)], check=True)
-
-
 def _ken_burns(img_path, frames, out_mp4, zoom_speed=0.0007):
+    """Smooth Ken Burns pan over a whole frame."""
     vf = (f"scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
           f"zoompan=z='min(zoom+{zoom_speed},1.18)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
           f":s={W}x{H}:fps={FPS},setsar=1")
@@ -231,33 +320,65 @@ def _ken_burns(img_path, frames, out_mp4, zoom_speed=0.0007):
                     "-frames:v", str(frames), *X264, str(out_mp4)], check=True)
 
 
+def _ken_burns_spread(labeled_path, crop_left, frames, out_mp4, art_tmp: Path, zoom_speed=0.0007):
+    """Pans only the artifact (right) column of a poster spread, then overlays it back onto the
+    static left programme panel (caption + signal rule) - so the pan never crops that text away."""
+    art_w = W - crop_left
+    Image.open(labeled_path).crop((crop_left, 0, W, H)).save(art_tmp, quality=92)
+    art_vf = (f"scale={art_w * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={art_w * 2}:{H * 2},"
+              f"zoompan=z='min(zoom+{zoom_speed},1.18)':d={frames}:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+              f":s={art_w}x{H}:fps={FPS},setsar=1[art]")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-loop", "1", "-i", str(art_tmp), "-loop", "1",
+                    "-i", str(labeled_path), "-filter_complex",
+                    f"[0:v]{art_vf};[1:v][art]overlay={crop_left}:0:shortest=1,setsar=1",
+                    "-frames:v", str(frames), *X264, str(out_mp4)], check=True)
+
+
 def thumbnail(script, backdrop_path, out_jpg: Path):
+    """Swiss-grid thumbnail: a giant flush-left rating numeral in the signal colour, a bold
+    headline under it, and the poster/backdrop as the grid's artifact column on the right -
+    designed, not a full-bleed still with stroked text."""
+    tw, th = 1280, 720
+    m, gut, cols = 48, 14, 12
+    col_w = (tw - 2 * m - (cols - 1) * gut) / cols
+
+    def cx(i):
+        return m + i * (col_w + gut)
+
+    img = Image.new("RGB", (tw, th), config.INK)
     try:
-        bg = Image.open(backdrop_path).convert("RGB")
+        art_cols = 5
+        art_x = int(cx(cols - art_cols))
+        art = Image.open(backdrop_path).convert("RGB")
+        art_w, art_h = tw - art_x, th
+        scale = max(art_w / art.width, art_h / art.height)
+        art = art.resize((int(art.width * scale) + 1, int(art.height * scale) + 1))
+        cl, ct = (art.width - art_w) // 2, (art.height - art_h) // 2
+        art = art.crop((cl, ct, cl + art_w, ct + art_h))
+        img.paste(art, (art_x, 0))
     except Exception as e:
         print("  thumbnail bg fallback:", e)
-        bg = _bg()
-    tw, th = 1280, 720
-    scale = max(tw / bg.width, th / bg.height)
-    bg = bg.resize((int(bg.width * scale) + 1, int(bg.height * scale) + 1))
-    left = (bg.width - tw) // 2
-    top = (bg.height - th) // 2
-    bg = bg.crop((left, top, left + tw, top + th))
-    shade = Image.new("L", (tw, th))
-    sd = ImageDraw.Draw(shade)
-    for x in range(tw):
-        sd.line([(x, 0), (x, th)], fill=int(215 * max(0, 1 - x / (tw * 0.75))))
-    dark = Image.new("RGB", (tw, th), (10, 5, 12))
-    img = Image.composite(dark, bg, shade)
+        art_x = tw
+
     d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 10, th], fill=config.SIGNAL)
+    d.line([(art_x, 0), (art_x, th)], fill=config.SIGNAL, width=4)
     text = script.get("thumbnail_text", "WATCH THIS?").upper()
-    font, lines = _fit_lines(d, text, lambda s: _font(s), 700, 170, 80, 3)
-    y = (th - len(lines) * (font.size + 8)) / 2 - 20
-    for i, l in enumerate(lines):
-        color = config.GOLD if i == len(lines) - 1 else config.WHITE
-        d.text((60, y), l, font=font, fill=color, stroke_width=6, stroke_fill="black")
-        y += font.size + 8
-    d.rectangle([60, y + 40, 260, y + 56], fill=config.RED)
+    big = script.get("thumbnail_big", "")
+    y = 56
+    if big:
+        bf, _ = _fit_lines(d, big, lambda s: _font(s), art_x - m - 20, 260, 120, 1)
+        d.text((_optical_left(d, big, bf, m), y), big, font=bf, fill=config.SIGNAL,
+               stroke_width=4, stroke_fill=config.INK)
+        bb = d.textbbox((m, y), big, font=bf)
+        y = bb[3] + 30
+    font, lines = _fit_lines(d, text, lambda s: _font(s), art_x - m - 20, 110, 56, 3)
+    for l in lines:
+        d.text((_optical_left(d, l, font, m), y), l, font=font, fill=config.WHITE,
+               stroke_width=5, stroke_fill=config.INK)
+        y += font.size + 10
+    cf = _mono(28)
+    d.text((m, th - 56), config.CHANNEL_NAME.upper(), font=cf, fill=config.GREY)
     img = img.filter(ImageFilter.UnsharpMask(radius=2, percent=60))
-    img.save(out_jpg, quality=90)
+    img.save(out_jpg, quality=92)
     return out_jpg

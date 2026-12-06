@@ -147,6 +147,7 @@ filler between titles. A stat beat for the rating. Start most body sections with
 Return ONLY JSON:
 {{
  "title": "YouTube title, max 70 chars, curiosity + the real title name, true to the content",
+ "thumbnail_big": "a SHORT giant figure for the thumbnail's big numeral, e.g. the rating like '8.4', or '#1', or 'NEW' - true to TMDB FACTS, never invented",
  "thumbnail_text": "2-4 punchy words, ALL CAPS",
  "description": "2-3 sentence YouTube description summary (no hashtags, no links, no spoilers)",
  "tags": ["8-15 search tags"],
