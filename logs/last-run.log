@@ -1,75 +1,115 @@
-Fetching TMDB details: The Odyssey
-Writing script for: The Odyssey
+Fetching TMDB details: Clayface
+Writing script for: Clayface
 Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
-  [gemini] gemini-3.8-flash ok (17963 chars)
-Review pass 1 (words=1115)
-  [gemini] gemini-3.8-flash ok (18654 chars)
-  [gemini] gemini-3.8-flash ok (1298 chars)
-  title 102 The Odyssey: Christopher Nolan Review  issues=['no-number']
-  title  90 The Odyssey Christopher Nolan Review Breakdown  issues=['mobile', 'no-number']
-  title  90 The Odyssey Movie Review: Christopher Nolan  issues=['mobile', 'no-number']
-Final words: 1238 sections: 7
-  voice s0: gemini gemini-3.8-flash-tts (Puck)
-  voice s0: 62.8s
-  voice s1: gemini gemini-3.8-flash-tts (Puck)
-  voice s1: 69.7s
-  voice s2: gemini gemini-3.8-flash-tts (Puck)
-  voice s2: 68.0s
-  voice s3: gemini gemini-3.8-flash-tts (Puck)
-  voice s3: 67.0s
-  voice s4: gemini gemini-3.1-flash-tts-preview (Puck)
-  voice s4: 81.1s
-  voice s5: gemini gemini-3.1-flash-tts-preview (Puck)
-  voice s5: 77.8s
-  voice s6: gemini gemini-3.1-flash-tts-preview (Puck)
-  voice s6: 58.0s
-  aligning captions (whisper)
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  visuals s0: 13 beats
-  visuals s1: 15 beats
-  visuals s2: 15 beats
-  visuals s3: 13 beats
-  visuals s4: 16 beats
-  visuals s5: 15 beats
-  visuals s6: 12 beats
-  [gemini] gemini-3.8-flash ok (620 chars)
-  short 22-62s hook=40 Christopher Nolan’s Ancient War Epic Is Finally Here
-  short 63-106s hook=42 How Christopher Nolan Filmed The Odyssey With Real Ships
-   gemini-3.8-flash-tts: suspicious pace 33 wpm
-   gemini-3.1-flash-tts-preview: suspicious pace 103 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
-   gemini-3.1-flash-tts-preview: suspicious pace 107 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 64 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 64 wpm
-   gemini-3.1-flash-tts-preview: suspicious pace 99 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
-   gemini-3.8-flash-tts: suspicious pace 30 wpm
-   gemini-3.1-flash-tts-preview: suspicious pace 44 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 55 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 55 wpm
-   gemini-3.1-flash-tts-preview: suspicious pace 103 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 34 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 34 wpm
-   gemini-3.1-flash-tts-preview: suspicious pace 106 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
-   gemini-3.1-flash-tts-preview: suspicious pace 102 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
-  short hook tts fallback: Gemini TTS failed: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
-  short0: 46.2s
-   gemini-3.8-flash-lite-tts: suspicious pace 24 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 24 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 31 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 31 wpm
-  short1: 51.8s
-Uploading media to Zernio
-Zernio post: 6b15518c48d111e03a99d7b6
-Uploading media to Zernio
-Zernio post: 6b1552c72a1b8b6714583094
-Uploading media to Zernio
-Zernio post: 6b1553fde15f36ecb6395551
-DONE The Odyssey: Christopher Nolan Review None
-result: success | Sun Dec  6 12:29:42 UTC 2026
+  [gemini] fallback: gemini-3.8-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] fallback: gemini-3.7-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] gemini-3.6-flash ok (18139 chars)
+Review pass 1 (words=969)
+  [gemini] fallback: gemini-3.8-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] fallback: gemini-3.7-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] fallback: gemini-3.6-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] fallback: gemini-3.5-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] fallback: gemini-3.1-pro-preview-customtools: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-3.1-pro, description: Generate content input tokens per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-pro, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-pro, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-3.1-pro, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 18h50m37.807575638s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/googl
+  [gemini] fallback: gemini-3.1-pro-preview: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://ai.dev/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-pro, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 0, model: gemini-3.1-pro, description: Generate content requests per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-3.1-pro, description: Generate content input tokens per minute limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_input_token_count, limit: 0, model: gemini-3.1-pro, description: Generate content input tokens per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 18h50m37.709640036s.",
+    "status": "RESOURCE_EXHAUSTED",
+    "details": [
+      {
+        "@type": "type.googleapis.com/googl
+  [gemini] fallback: gemini-3-flash-preview: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] fallback: gemini-2.5-pro: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-pro is no longer available to new users. Please update your code to use models/gemini-3.8-flash for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+  [gemini] fallback: gemini-2.5-flash: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/movie-explain/movie-explain/cj/main.py", line 176, in <module>
+    main()
+  File "/home/runner/work/movie-explain/movie-explain/cj/main.py", line 108, in main
+    s = scriptmod.make_script(title, media_type, release_date, facts)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/movie-explain/movie-explain/cj/script.py", line 228, in make_script
+    raw, _ = generate(REVIEW_PROMPT.format(facts=facts, script=json.dumps(script), words=words,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/movie-explain/movie-explain/cj/script.py", line 95, in generate
+    raise RuntimeError(f"All Gemini models failed. Last error: {last}")
+RuntimeError: All Gemini models failed. Last error: gemini-2.5-flash: HTTP 404 {
+  "error": {
+    "code": 404,
+    "message": "This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+    "status": "NOT_FOUND"
+  }
+}
+
+result: failure | Mon Dec  7 13:10:54 UTC 2026
