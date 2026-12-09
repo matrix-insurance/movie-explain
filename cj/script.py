@@ -104,8 +104,10 @@ def _json(text):
 
 
 SCRIPT_PROMPT = """You write faceless YouTube "movie/show breakdown" scripts for "Drama & Cinema Junction", an
-English-language entertainment channel (narrator voice + official poster/backdrop stills + on-screen stat cards,
-NO clips from the film/show itself). Audience: people deciding what to watch next, worldwide.
+English-language entertainment channel (narrator voice + the title's OWN official poster/backdrop stills and
+cast photos + on-screen stat cards, NO clips from the film/show itself, and NO unrelated generic stock imagery
+of any kind - every image on screen must be real official art FROM THIS EXACT TITLE). Audience: people deciding
+what to watch next, worldwide.
 Energy: hyped, knowing film-fan voice, like a friend who already watched it and is hyping you up, never a dry
 encyclopedia reading. Tone must stay SPOILER-LIGHT: tease the premise and the first act only, never reveal the
 ending, twist or who lives/dies - the goal is "why everyone's talking about this", not a full recap.
@@ -136,13 +138,17 @@ LENGTH: {min_words}-{max_words} words of narration across 6-8 sections (section 
 about 90-140 words).
 
 VISUALS: for every section give an ordered list of visual beats, roughly one beat per 12 narration words, in the
-order the narration mentions them. Beat types:
-  {{"type":"poster","pick":"poster"|"backdrop","caption":"optional 2-5 word on-screen label or empty"}}
-  {{"type":"stock","query":"2-4 word literal Pixabay VIDEO search for cinematic filler b-roll, e.g. 'movie theater seats', 'red carpet lights', 'popcorn cinema', 'city skyline night' - NEVER the film's own title or characters"}}
+order the narration mentions them. Beat types (ONLY these three - never anything else, never generic stock):
+  {{"type":"poster","pick":"poster"|"backdrop"|"cast","caption":"optional 2-5 word on-screen label or empty"}}
+    - pick="poster": the title's own official poster art.
+    - pick="backdrop": an official scene/key-art still from this title.
+    - pick="cast" (use during the CAST AND CREW section): a real cast member's official photo; set caption to
+      that actor's name, e.g. "Tom Rhys Harries".
   {{"type":"stat","big":"short figure like 8.1/10 or 92% or #1","label":"plain-English meaning, max 9 words","source":"TMDB"}}
   {{"type":"title","text":"short on-screen heading, max 5 words"}}
-Mostly "poster" beats (official stills) for anything about the title itself; "stock" only for generic cinema-vibe
-filler between titles. A stat beat for the rating. Start most body sections with a title beat.
+Mostly "poster" beats (pick=backdrop/poster) for anything about the plot or buzz; "cast" beats during the cast
+spotlight section; a stat beat for the rating. Start most body sections with a title beat. Never invent a visual
+that isn't poster/backdrop/cast art of this exact title - no unrelated filler of any kind.
 
 Return ONLY JSON:
 {{
@@ -169,7 +175,8 @@ Fix in place:
   em dashes: rewrite.
 - Total narration must be {min_words}-{max_words} words (currently {words}). Expand with specific, true detail
   from TMDB FACTS or trim filler to hit the range.
-- Keep the same JSON structure and visual beat rules (poster/stock/stat/title only).
+- Keep the same JSON structure and visual beat rules (poster [pick=poster|backdrop|cast] / stat / title only -
+  never stock or any other generic imagery).
 Return ONLY the corrected JSON.
 
 TMDB FACTS:
@@ -257,7 +264,12 @@ def _sanitize(script):
         clean = []
         for v in s.get("visuals", []):
             t = v.get("type")
-            if t in ("poster", "stock", "stat", "title"):
+            if t == "stock":
+                # legacy/model slip - generic stock is never allowed; replace with the title's own art
+                clean.append({"type": "poster", "pick": "backdrop", "caption": ""})
+            elif t in ("poster", "stat", "title"):
+                if t == "poster" and v.get("pick") not in ("poster", "backdrop", "cast"):
+                    v["pick"] = "backdrop"
                 clean.append(v)
         if not clean:
             clean = [{"type": "poster", "pick": "backdrop", "caption": ""}]

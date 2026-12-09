@@ -10,18 +10,18 @@ MUSIC_DIR = config.ROOT / "assets" / "music"
 
 
 def plan_beats(script):
-    """Split each section's duration into beats of ~6.5s; fill extra beats by reusing stock/poster picks."""
+    """Split each section's duration into beats of ~6.5s; fill extra beats by reusing the title's own
+    poster/backdrop/cast art (never generic stock - every beat must be real official art of this title)."""
     for sec in script["sections"]:
         d = sec["duration"]
         given = list(sec["visuals"])
         n = max(len(given), math.ceil(d / config.SECONDS_PER_BEAT))
         n = max(1, min(n, int(d // 3)))
-        fill_q = [v.get("query") for v in given if v["type"] == "stock" and v.get("query")] or ["movie theater"]
+        pick_cycle = ["backdrop", "poster"]
         beats = given[:n]
         i = 0
         while len(beats) < n:
-            beats.append({"type": "poster", "pick": "backdrop", "caption": ""} if i % 2 == 0
-                         else {"type": "stock", "query": fill_q[i % len(fill_q)]})
+            beats.append({"type": "poster", "pick": pick_cycle[i % len(pick_cycle)], "caption": ""})
             i += 1
         weights = []
         for b in beats:
@@ -93,18 +93,18 @@ def whoosh(path: Path):
     return path
 
 
-def build(script, work: Path, narration: Path, words, out_mp4: Path, posters, backdrops):
+def build(script, work: Path, narration: Path, words, out_mp4: Path, posters, backdrops, cast=None):
     plan_beats(script)
     clips = work / "clips"
     clips.mkdir(parents=True, exist_ok=True)
-    stock = visuals.Stock(work / "stock")
     poster = tmdb.Poster(work / "posters")
+    cast = cast or []
     order = []
     for si, sec in enumerate(script["sections"]):
         for bi, beat in enumerate(sec["beats"]):
             out = clips / f"s{si:02d}_b{bi:02d}.mp4"
             if not out.exists():
-                visuals.render_beat(beat, beat["dur"], out, stock, poster, posters, backdrops, work / "tmp")
+                visuals.render_beat(beat, beat["dur"], out, poster, posters, backdrops, cast, work / "tmp")
             order.append(out)
         print(f"  visuals s{si}: {len(sec['beats'])} beats")
     lst = work / "clips.txt"

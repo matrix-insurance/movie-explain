@@ -2,16 +2,13 @@
 motion): a modular 12-column grid, one neo-grotesque typeface, ONE signal colour, flush-left giant
 numerals next to tiny technical notes, grid rules, and snap/wipe entrances instead of fades.
 Picked (from the Lemo-Opuscar style library) as the best fit for a text-heavy movie/show "hook -
-stat - verdict" breakdown channel. TMDB official poster/backdrop stills (the title itself) sit as
-the grid's "artifact" half of a spread; Pixabay stock video/photo is generic cinema-vibe filler
-only - never the film's own scenes."""
-import hashlib
-import re
+stat - verdict" breakdown channel. Every beat is built from the title's OWN official TMDB art -
+poster, backdrop or cast photo - sitting as the grid's "artifact" half of a spread. There is no
+generic stock imagery anywhere in this pipeline: nothing on screen is unrelated to the title."""
 import subprocess
 from pathlib import Path
 
 import numpy as np
-import requests
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from . import config, tmdb
@@ -20,86 +17,11 @@ W, H, FPS = config.W, config.H, config.FPS
 M, GUT, COLS = config.MARGIN, config.GUTTER, config.GRID_COLS
 COL_W = (W - 2 * M - (COLS - 1) * GUT) / COLS
 X264 = ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p", "-r", str(FPS), "-an"]
-FALLBACK_QUERIES = ["movie theater", "cinema lights", "red carpet", "popcorn", "film reel", "city skyline night"]
 
 
 def col_x(i):
     """Left edge in px of grid column i (0-indexed, 0..COLS)."""
     return M + i * (COL_W + GUT)
-
-
-class Stock:
-    """Pixabay search with de-duplication across the whole video. Generic cinema b-roll only -
-    never searched with the film/show's own title or character names."""
-
-    def __init__(self, cache: Path):
-        self.cache = cache
-        self.cache.mkdir(parents=True, exist_ok=True)
-        self.used = set()
-        raw = config.env("PIXABAY_API_KEY")
-        m = re.search(r"key=([^&\s]+)", raw)
-        self.key = m.group(1) if m else raw
-        self._results = {}
-
-    def _search(self, kind, query):
-        k = (kind, query)
-        if k not in self._results:
-            url = "https://pixabay.com/api/videos/" if kind == "video" else "https://pixabay.com/api/"
-            params = {"key": self.key, "q": query[:90], "per_page": 30, "safesearch": "true"}
-            if kind == "photo":
-                params.update(image_type="photo", orientation="horizontal", min_width=1600)
-            try:
-                r = requests.get(url, params=params, timeout=40)
-                r.raise_for_status()
-                self._results[k] = r.json().get("hits", [])
-            except Exception as e:
-                print("  pixabay error", query, str(e).split(" for url")[0])
-                self._results[k] = []
-        return self._results[k]
-
-    def _download(self, url, suffix):
-        name = hashlib.md5(url.encode()).hexdigest() + suffix
-        p = self.cache / name
-        if not p.exists():
-            with requests.get(url, stream=True, timeout=120) as r:
-                r.raise_for_status()
-                with open(p, "wb") as f:
-                    for c in r.iter_content(1 << 20):
-                        f.write(c)
-        return p
-
-    def get(self, query, prefer="video"):
-        words = query.split()
-        variants = [query]
-        if len(words) > 2:
-            variants.append(" ".join(words[:2]))
-        if len(words) > 1:
-            variants.append(words[-1])
-        variants += FALLBACK_QUERIES
-        kinds = ["video", "photo"] if prefer == "video" else ["photo", "video"]
-        for q in variants:
-            for kind in kinds:
-                for hit in self._search(kind, q):
-                    hid = (kind, hit["id"])
-                    if hid in self.used:
-                        continue
-                    if kind == "video":
-                        vids = hit.get("videos", {})
-                        pick = None
-                        for size in ("large", "medium"):
-                            v = vids.get(size) or {}
-                            if v.get("url") and v.get("width", 0) >= 1280:
-                                pick = v["url"]
-                                break
-                        if not pick or hit.get("duration", 0) < 4:
-                            continue
-                        self.used.add(hid)
-                        return self._download(pick, ".mp4"), "video"
-                    url = hit.get("largeImageURL")
-                    if url:
-                        self.used.add(hid)
-                        return self._download(url, ".jpg"), "photo"
-        raise RuntimeError(f"No stock media found for '{query}'")
 
 
 def _font(size, head=True):
@@ -274,41 +196,45 @@ def _wipe_mask_compose(base: Image.Image, full: Image.Image, frac: float, x0: in
     return out
 
 
-def render_beat(beat, dur, out_mp4: Path, stock: Stock, poster: "tmdb.Poster", posters, backdrops, tmp: Path):
-    """Render one beat to an exact-length 1920x1080 silent clip."""
+def render_beat(beat, dur, out_mp4: Path, poster: "tmdb.Poster", posters, backdrops, cast, tmp: Path):
+    """Render one beat to an exact-length 1920x1080 silent clip. Every "poster" beat uses ONLY this title's
+    own official art (poster/backdrop/cast photo, all from TMDB) - never generic/unrelated stock imagery."""
     t = beat["type"]
     tmp.mkdir(parents=True, exist_ok=True)
     frames = max(1, int(round(dur * FPS)))
-    vf_cover = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
     if t == "poster":
-        try:
-            pool = posters if beat.get("pick") == "poster" else backdrops
-            pool = pool or posters or backdrops
-            path = poster.pick_unused(pool)
-            labeled = tmp / (out_mp4.stem + "_poster.jpg")
-            crop_left = int(col_x(3) - config.GUTTER / 2)
-            _spread_poster(path, beat.get("caption", ""), labeled, crop_left)
-            _ken_burns_spread(labeled, crop_left, frames, out_mp4, tmp / (out_mp4.stem + "_art.jpg"))
+        pools = {"poster": posters, "backdrop": backdrops, "cast": cast}
+        want = beat.get("pick") or "backdrop"
+        order = [want] + [k for k in ("backdrop", "poster", "cast") if k != want]
+        path = None
+        for key in order:
+            pool = pools.get(key) or []
+            if not pool:
+                continue
+            try:
+                path = poster.pick_unused(pool, size="w500" if key == "cast" else "w1280")
+                break
+            except Exception as e:
+                print(f"  {key} image failed, trying next pool:", e)
+        if path is None:
+            # last resort: an on-brand title card (still this title's own words) - never a stock photo
+            full_png = tmp / (out_mp4.stem + "_full.png")
+            base_img, _ = _grid_bg(signal_bar=True)
+            title_card({"text": beat.get("caption") or ""}, full_png)
+            full_img = Image.open(full_png).convert("RGB")
+            _wipe_reveal(lambda frac: _wipe_mask_compose(base_img, full_img, frac, int(col_x(0))), frames, out_mp4)
             return
-        except Exception as e:
-            print("  poster failed, using stock:", e)
-            beat = {"type": "stock", "query": "cinema lights"}
-            t = "stock"
-    if t in ("stat", "title"):
-        base_img, _ = _grid_bg(signal_bar=(t == "title"))
-        full_png = tmp / (out_mp4.stem + "_full.png")
-        (stat_card if t == "stat" else title_card)(beat, full_png)
-        full_img = Image.open(full_png).convert("RGB")
-        x0 = int(col_x(0))
-        _wipe_reveal(lambda frac: _wipe_mask_compose(base_img, full_img, frac, x0), frames, out_mp4)
+        labeled = tmp / (out_mp4.stem + "_poster.jpg")
+        crop_left = int(col_x(3) - config.GUTTER / 2)
+        _spread_poster(path, beat.get("caption", ""), labeled, crop_left)
+        _ken_burns_spread(labeled, crop_left, frames, out_mp4, tmp / (out_mp4.stem + "_art.jpg"))
         return
-    path, kind = stock.get(beat.get("query", "movie theater"))
-    if kind == "photo":
-        _ken_burns(path, frames, out_mp4)
-    else:
-        subprocess.run(["ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", str(path),
-                        "-vf", f"{vf_cover},fps={FPS},eq=brightness=-0.08:saturation=0.15",  # near-mono, SIGNAL stays the one colour
-                        "-frames:v", str(frames), *X264, str(out_mp4)], check=True)
+    base_img, _ = _grid_bg(signal_bar=(t == "title"))
+    full_png = tmp / (out_mp4.stem + "_full.png")
+    (stat_card if t == "stat" else title_card)(beat, full_png)
+    full_img = Image.open(full_png).convert("RGB")
+    x0 = int(col_x(0))
+    _wipe_reveal(lambda frac: _wipe_mask_compose(base_img, full_img, frac, x0), frames, out_mp4)
 
 
 def _ken_burns(img_path, frames, out_mp4, zoom_speed=0.0007):

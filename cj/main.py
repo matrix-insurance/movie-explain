@@ -95,8 +95,9 @@ def main():
     d = tmdb.details(media_type, tmdb_id)
     cert = tmdb.certification(media_type, d)
     posters, backdrops = tmdb.images(media_type, tmdb_id)
-    if not posters and not backdrops:
-        raise SystemExit(f"TMDB has no poster/backdrop images for {title} ({tmdb_id}); skipping.")
+    cast_photos = tmdb.cast_images(d)
+    if not posters and not backdrops and not cast_photos:
+        raise SystemExit(f"TMDB has no poster/backdrop/cast images for {title} ({tmdb_id}); skipping.")
     release_date = d.get("release_date") or d.get("first_air_date") or "unknown"
     facts = scriptmod._facts_brief(d, cert)
 
@@ -104,6 +105,7 @@ def main():
     sp.parent.mkdir(exist_ok=True)
     if sp.exists():
         s = json.loads(sp.read_text())
+        scriptmod._sanitize(s)  # strip any legacy "stock" beats from an older cached script
     else:
         s = scriptmod.make_script(title, media_type, release_date, facts)
         sp.write_text(json.dumps(s, indent=2))
@@ -111,7 +113,7 @@ def main():
 
     narration, words, total = voice.narrate(s, work)
     video = work / "video.mp4"
-    video, thumb = assemble.build(s, work, narration, words, video, posters, backdrops)
+    video, thumb = assemble.build(s, work, narration, words, video, posters, backdrops, cast_photos)
     title_url = f"https://www.themoviedb.org/{media_type}/{tmdb_id}"
     desc = description(s, title_url)
 

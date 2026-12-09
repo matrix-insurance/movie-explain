@@ -70,6 +70,13 @@ def images(media_type, tmdb_id):
     return posters, backdrops
 
 
+def cast_images(details, limit=8):
+    """Top-billed cast's official TMDB profile photos (real actor headshots from THIS title's credits) -
+    used so cast-spotlight beats show a real person from the cast, never an unrelated stock photo."""
+    cast = details.get("credits", {}).get("cast", [])[:limit]
+    return [c["profile_path"] for c in cast if c.get("profile_path")]
+
+
 class Poster:
     """Downloads TMDB still images (posters/backdrops) with de-duplication across one video."""
 

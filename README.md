@@ -10,17 +10,19 @@ liye best fit tha. Thumbnail bhi isi grid grammar se banta hai: giant rating num
 poster crop, ek designed layout, plain stroked-text wale purane style ki jagah.
 
 Har video khud trending movie/show chunta hai (TMDB se), Gemini se spoiler-light script likhta hai, Gemini/edge-tts
-se English awaaz banata hai, aur visuals sirf **TMDB ki official poster/backdrop stills** (jo press/editorial use
-ke liye hoti hain) + Pixabay ki generic cinema b-roll (red carpet, theatre seats, popcorn) se banata hai. Phir
-Zernio ke zariye YouTube par **PRIVATE** upload hoti hai, scheduled taake aap release se pehle check kar sakein.
-Is mein Claude ke credits nahi lagte - sab kuch GitHub Actions par khud chalta hai.
+se English awaaz banata hai, aur visuals **sirf usi title ki apni official TMDB images** se banata hai - poster,
+backdrop/scene stills, aur cast ki official photos. Koi generic/unrelated stock image ya video kahin bhi use nahi
+hoti - har cheez jo screen par dikhti hai wahi movie/show ki apni art hai. Phir Zernio ke zariye YouTube par
+**PRIVATE** upload hoti hai, scheduled taake aap release se pehle check kar sakein. Is mein Claude ke credits
+nahi lagte - sab kuch GitHub Actions par khud chalta hai.
 
 ## Yeh pipeline jaan-boojh kar asal film/show ki footage use NAHI karti
 Kisi bhi movie ya series ke scenes nikal kar (chahe YouTube se ho ya kahin aur se) use karna copyright issue hai -
 channel badalne ya "creative compilation" kehne se yeh khatam nahi hota, aur YouTube ka Content ID aise clips ko
 pakad leta hai. Is liye yeh design jaan-boojh kar alag hai:
-- **Sirf TMDB ki official poster/backdrop images** use hoti hain - wahi images jo entertainment news sites aur
-  review channels har roz legally use karte hain.
+- **Sirf TMDB ki official poster/backdrop/cast images** use hoti hain - wahi images jo entertainment news sites aur
+  review channels har roz legally use karte hain. Har image usi title ki apni hoti hai, kabhi koi unrelated/generic
+  stock photo ya video nahi.
 - **Koi trailer download nahi hota**, koi scene extraction nahi.
 - Script sirf TMDB ke official synopsis/cast/rating se likha jata hai, apne alfaz mein, pehle act se aage spoiler
   nahi deta.
@@ -42,10 +44,9 @@ trailer kabhi download nahi hoti, is liye Content ID strike ka practically koi r
 - Video download: Actions run > Artifacts > `video` (14 din)
 
 ## Secrets (Settings > Secrets and variables > Actions)
-`GEMINI_API_KEY`, `PIXABAY_API_KEY`, `TMDB_API_KEY`, `ZERNIO_API_KEY`
+`GEMINI_API_KEY`, `TMDB_API_KEY`, `ZERNIO_API_KEY`
 
 - TMDB key free hai: themoviedb.org par account banayein, Settings > API se "API Key (v3 auth)" le lein.
-- Pixabay key bhi free hai: pixabay.com/api/docs se.
 
 Optional variables: `VOICE` (default `en-US-ChristopherNeural`), `GEMINI_VOICE` (default `Puck`), `GEMINI_MODEL`,
 `ZERNIO_YOUTUBE_ACCOUNT_ID`, `MIN_VOTE_COUNT` (default 50), `TRENDING_TAKE` (default 6).
