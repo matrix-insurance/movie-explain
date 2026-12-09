@@ -1,190 +1,42 @@
 Fetching TMDB details: Blade Runner 2099
-Writing script for: Blade Runner 2099
-Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
-  [gemini] gemini-3.8-flash ok (17221 chars)
-Review pass 1 (words=1099)
-  [gemini] gemini-3.8-flash: network/timeout HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=480)
-  [gemini] fallback: gemini-3.8-flash: HTTP 503 {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "status": "UNAVAILABLE"
-  }
-}
-
-  [gemini] gemini-3.7-flash ok (18178 chars)
-  [gemini] fallback: gemini-3.8-flash: HTTP 503 {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "status": "UNAVAILABLE"
-  }
-}
-
-  [gemini] fallback: gemini-3.7-flash: HTTP 503 {
-  "error": {
-    "code": 503,
-    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
-    "status": "UNAVAILABLE"
-  }
-}
-
-  [gemini] gemini-3.6-flash ok (1226 chars)
-  title 110 Blade Runner 2099 Series Breakdown & Preview  issues=['mobile']
-  title 106 Blade Runner 2099 Breakdown: Sci-Fi Return  issues=['mobile']
-  title 106 Blade Runner 2099 Breakdown: Plot & Cast Guide  issues=['mobile']
-Final words: 1225 sections: 7
   voice s0: gemini gemini-3.8-flash-tts (Puck)
-  voice s0: 58.5s
+  voice s0: 61.1s
   voice s1: gemini gemini-3.8-flash-tts (Puck)
-  voice s1: 59.3s
+  voice s1: 60.2s
   voice s2: gemini gemini-3.8-flash-tts (Puck)
-  voice s2: 61.4s
+  voice s2: 64.5s
   voice s3: gemini gemini-3.8-flash-tts (Puck)
-  voice s3: 69.2s
+  voice s3: 65.8s
   voice s4: gemini gemini-3.8-flash-tts (Puck)
-  voice s4: 67.8s
-  voice s5: gemini gemini-3.8-flash-tts (Puck)
-  voice s5: 57.9s
+  voice s4: 74.1s
+  voice s5: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s5: 68.6s
   voice s6: gemini gemini-3.8-flash-tts (Puck)
-  voice s6: 56.1s
+  voice s6: 55.7s
   aligning captions (whisper)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   visuals s0: 12 beats
   visuals s1: 13 beats
   visuals s2: 14 beats
-  visuals s3: 14 beats
-  visuals s4: 14 beats
-  visuals s5: 13 beats
+  visuals s3: 13 beats
+  visuals s4: 15 beats
+  visuals s5: 14 beats
   visuals s6: 11 beats
-  [gemini] gemini-3.8-flash ok (464 chars)
-  short 0-26s hook=37 Blade Runner's Impossible Comeback
-  short 26-58s hook=42 The Fugitive Turned Blade Runner
-   gemini-3.8-flash-tts: suspicious pace 28 wpm
-  short0: 33.4s
-   gemini-3.8-flash-tts: suspicious pace 61 wpm
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (511 chars)
+  short 16-60s hook=44 Blade Runner 2099: The Chilling Twist in LA
+  short 186-227s hook=42 Can Blade Runner 2099 Survive the Jump to TV?
+   gemini-3.8-flash-tts: suspicious pace 58 wpm
    gemini-3.1-flash-tts-preview: suspicious pace 109 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
-   gemini-3.8-flash-tts: suspicious pace 54 wpm
-   gemini-3.1-flash-tts-preview: suspicious pace 102 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 29 wpm
-  short1: 39.9s
+   gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  short0: 53.6s
+  short1: 50.1s
 Uploading media to Zernio
-Zernio post: 6b198b720eb875207380bb29
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1005, in _create
-    self.getpeername()
-OSError: [Errno 107] Transport endpoint is not connected
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
-    response = self._make_request(
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
-    raise new_e
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
-    self._validate_conn(conn)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
-    conn.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 878, in connect
-    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
-                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
-    ssl_sock = ssl_wrap_socket(
-               ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
-    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
-    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 455, in wrap_socket
-    return self.sslsocket_class._create(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1017, in _create
-    notconn_pre_handshake_data = self.recv(1)
-                                 ^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1247, in recv
-    return super().recv(buflen, flags)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ConnectionResetError: [Errno 104] Connection reset by peer
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
-    resp = conn.urlopen(
-           ^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
-    retries = retries.increment(
-              ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 510, in increment
-    raise reraise(type(error), error, _stacktrace)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/util.py", line 38, in reraise
-    raise value.with_traceback(tb)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
-    response = self._make_request(
-               ^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
-    raise new_e
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
-    self._validate_conn(conn)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
-    conn.connect()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 878, in connect
-    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
-                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
-    ssl_sock = ssl_wrap_socket(
-               ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
-    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
-    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 455, in wrap_socket
-    return self.sslsocket_class._create(
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1017, in _create
-    notconn_pre_handshake_data = self.recv(1)
-                                 ^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1247, in recv
-    return super().recv(buflen, flags)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "<frozen runpy>", line 198, in _run_module_as_main
-  File "<frozen runpy>", line 88, in _run_code
-  File "/home/runner/work/movie-explain/movie-explain/cj/main.py", line 176, in <module>
-    main()
-  File "/home/runner/work/movie-explain/movie-explain/cj/main.py", line 131, in main
-    post_id, url = upload.upload(str(video), str(thumb), s["title"], desc, s.get("tags", []),
-                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/movie-explain/movie-explain/cj/upload.py", line 84, in upload
-    g = requests.get(f"{API}/posts/{post_id}", headers=_h(), timeout=60)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 87, in get
-    return request("get", url, params=params, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 71, in request
-    return session.request(method=method, url=url, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
-    resp = self.send(prep, **send_kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
-    r = adapter.send(request, **kwargs)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 711, in send
-    raise ConnectionError(err, request=request)
-requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
-result: failure | Wed Dec  9 17:14:04 UTC 2026
+Zernio post: 6b199c937f4bdf67019cf662
+Uploading media to Zernio
+Zernio post: 6b199dce906591d8f226f8a2
+Uploading media to Zernio
+Zernio post: 6b199f042ab145963cb07d94
+DONE Blade Runner 2099 Series Breakdown & Preview None
+result: failure | Wed Dec  9 18:38:48 UTC 2026
