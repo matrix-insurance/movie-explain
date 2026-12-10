@@ -1,42 +1,170 @@
-Fetching TMDB details: Blade Runner 2099
+Fetching TMDB details: Signal
+Writing script for: Signal
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] fallback: gemini-3.8-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] fallback: gemini-3.7-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] gemini-3.6-flash ok (18912 chars)
+Review pass 1 (words=1046)
+  [gemini] gemini-3.8-flash ok (19718 chars)
+  [gemini] gemini-3.8-flash ok (1097 chars)
+  title 104 Signal: Kdrama Review & Series Breakdown  issues=['no-number']
+  title 102 Signal Kdrama Full Review and Breakdown  issues=['no-number']
+  title 100 Signal Kdrama Spoiler-Free Review  issues=['no-number']
+Final words: 1154 sections: 7
   voice s0: gemini gemini-3.8-flash-tts (Puck)
-  voice s0: 61.1s
+  voice s0: 59.2s
   voice s1: gemini gemini-3.8-flash-tts (Puck)
-  voice s1: 60.2s
+  voice s1: 61.2s
   voice s2: gemini gemini-3.8-flash-tts (Puck)
-  voice s2: 64.5s
+  voice s2: 65.7s
   voice s3: gemini gemini-3.8-flash-tts (Puck)
-  voice s3: 65.8s
+  voice s3: 62.1s
   voice s4: gemini gemini-3.8-flash-tts (Puck)
-  voice s4: 74.1s
-  voice s5: gemini gemini-3.1-flash-tts-preview (Puck)
-  voice s5: 68.6s
+  voice s4: 61.5s
+  voice s5: gemini gemini-3.8-flash-tts (Puck)
+  voice s5: 63.0s
   voice s6: gemini gemini-3.8-flash-tts (Puck)
-  voice s6: 55.7s
+  voice s6: 49.9s
   aligning captions (whisper)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
   visuals s0: 12 beats
-  visuals s1: 13 beats
-  visuals s2: 14 beats
-  visuals s3: 13 beats
+  visuals s1: 14 beats
+  visuals s2: 15 beats
+  visuals s3: 14 beats
   visuals s4: 15 beats
-  visuals s5: 14 beats
-  visuals s6: 11 beats
-Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
-  [gemini] gemini-3.8-flash ok (511 chars)
-  short 16-60s hook=44 Blade Runner 2099: The Chilling Twist in LA
-  short 186-227s hook=42 Can Blade Runner 2099 Survive the Jump to TV?
-   gemini-3.8-flash-tts: suspicious pace 58 wpm
+  visuals s5: 13 beats
+  visuals s6: 10 beats
+  [gemini] gemini-3.8-flash ok (546 chars)
+  short 8-53s hook=36 The Radio That Breaks Time
+  short 156-185s hook=40 The Butterfly Effect of True Crime
+   gemini-3.8-flash-tts: suspicious pace 27 wpm
+  short0: 52.8s
+   gemini-3.8-flash-tts: suspicious pace 29 wpm
    gemini-3.1-flash-tts-preview: suspicious pace 109 wpm
-   gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
-  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
-  short0: 53.6s
-  short1: 50.1s
+   gemini-3.8-flash-lite-tts: suspicious pace 27 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 27 wpm
+   gemini-3.8-flash-tts: suspicious pace 92 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 107 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 32 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 32 wpm
+  short1: 35.5s
 Uploading media to Zernio
-Zernio post: 6b199c937f4bdf67019cf662
-Uploading media to Zernio
-Zernio post: 6b199dce906591d8f226f8a2
-Uploading media to Zernio
-Zernio post: 6b199f042ab145963cb07d94
-DONE Blade Runner 2099 Series Breakdown & Preview None
-result: failure | Wed Dec  9 18:38:48 UTC 2026
+Zernio post: 6b1aef4b05bbdb61d4ac5d8d
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1054, in _create
+    self.do_handshake()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1332, in do_handshake
+    self._sslobj.do_handshake()
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/util.py", line 38, in reraise
+    raise value.with_traceback(tb)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 878, in connect
+    wrapped_socket, is_verified = _ssl_wrap_socket_and_match_hostname(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/connection.py", line 1080, in _ssl_wrap_socket_and_match_hostname
+    ssl_sock = ssl_wrap_socket(
+               ^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 437, in ssl_wrap_socket
+    ssl_sock = _ssl_wrap_socket_impl(sock, context, tls_in_tls, server_hostname)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/urllib3/util/ssl_.py", line 481, in _ssl_wrap_socket_impl
+    return ssl_context.wrap_socket(sock, server_hostname=server_hostname)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 455, in wrap_socket
+    return self.sslsocket_class._create(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1054, in _create
+    self.do_handshake()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/ssl.py", line 1332, in do_handshake
+    self._sslobj.do_handshake()
+urllib3.exceptions.ProtocolError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/runner/work/movie-explain/movie-explain/cj/main.py", line 178, in <module>
+    main()
+  File "/home/runner/work/movie-explain/movie-explain/cj/main.py", line 133, in main
+    post_id, url = upload.upload(str(video), str(thumb), s["title"], desc, s.get("tags", []),
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/movie-explain/movie-explain/cj/upload.py", line 84, in upload
+    g = requests.get(f"{API}/posts/{post_id}", headers=_h(), timeout=60)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 87, in get
+    return request("get", url, params=params, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+result: failure | Thu Dec 10 18:28:52 UTC 2026
