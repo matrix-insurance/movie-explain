@@ -1,2 +1,39 @@
-trending: added ['How to Rob a Bank (movie, TMDB 1437511)', 'You Can See Everything (movie, TMDB 1765072)', 'Dexter: Resurrection (tv, TMDB 259909)', 'Only Murders in the Building (tv, TMDB 107113)', 'LA BOLA NEGRA (movie, TMDB 1422041)', 'Hope (movie, TMDB 1058424)']
-result: success | Fri Dec 11 06:52:36 UTC 2026
+Fetching TMDB details: Signal
+  voice s0: gemini gemini-3.8-flash-tts (Puck)
+  voice s0: 61.8s
+  voice s1: gemini gemini-3.8-flash-tts (Puck)
+  voice s1: 61.4s
+  voice s2: gemini gemini-3.8-flash-tts (Puck)
+  voice s2: 67.6s
+  voice s3: gemini gemini-3.8-flash-tts (Puck)
+  voice s3: 60.3s
+  voice s4: gemini gemini-3.8-flash-tts (Puck)
+  voice s4: 59.0s
+  voice s5: gemini gemini-3.8-flash-tts (Puck)
+  voice s5: 61.7s
+  voice s6: gemini gemini-3.8-flash-tts (Puck)
+  voice s6: 50.6s
+  aligning captions (whisper)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  visuals s0: 12 beats
+  visuals s1: 14 beats
+  visuals s2: 15 beats
+  visuals s3: 14 beats
+  visuals s4: 15 beats
+  visuals s5: 12 beats
+  visuals s6: 10 beats
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (505 chars)
+  short 21-60s hook=42 This Walkie-Talkie Connects Across Decades
+  short 160-190s hook=45 The Dark Reality of Time Travel in Signal
+   gemini-3.8-flash-tts: suspicious pace 82 wpm
+  short0: 47.9s
+  short1: 37.1s
+Uploading media to Zernio
+Zernio post: 6b1c4f1ea88a3f4b4669f62a
+Uploading media to Zernio
+Zernio post: 6b1c5053279f3882fef3e440
+Uploading media to Zernio
+Zernio post: 6b1c5188ccf02cfcfb1f991e
+DONE Signal: Kdrama Review & Series Breakdown None
+result: failure | Fri Dec 11 19:44:59 UTC 2026
