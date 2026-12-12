@@ -1,39 +1,49 @@
-Fetching TMDB details: Signal
+Fetching TMDB details: The Gallerist
+Writing script for: The Gallerist
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (19602 chars)
+Review pass 1 (words=1101)
+  [gemini] gemini-3.8-flash ok (19720 chars)
+  [gemini] gemini-3.8-flash ok (1249 chars)
+  title  86 The Gallerist Breakdown: The R-Rated Miami Satire  issues=['mobile', 'no-number']
+  title  86 The Gallerist Breakdown: Dark Comedy Explained  issues=['mobile', 'no-number']
+  title  86 The Gallerist Breakdown: Cathy Yan's New Movie  issues=['mobile', 'no-number']
+Final words: 1095 sections: 7
   voice s0: gemini gemini-3.8-flash-tts (Puck)
-  voice s0: 61.8s
+  voice s0: 57.0s
   voice s1: gemini gemini-3.8-flash-tts (Puck)
-  voice s1: 61.4s
+  voice s1: 65.4s
   voice s2: gemini gemini-3.8-flash-tts (Puck)
-  voice s2: 67.6s
+  voice s2: 55.7s
   voice s3: gemini gemini-3.8-flash-tts (Puck)
-  voice s3: 60.3s
+  voice s3: 68.3s
   voice s4: gemini gemini-3.8-flash-tts (Puck)
-  voice s4: 59.0s
+  voice s4: 56.1s
   voice s5: gemini gemini-3.8-flash-tts (Puck)
-  voice s5: 61.7s
+  voice s5: 56.6s
   voice s6: gemini gemini-3.8-flash-tts (Puck)
-  voice s6: 50.6s
+  voice s6: 43.7s
   aligning captions (whisper)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  visuals s0: 12 beats
+  visuals s0: 11 beats
   visuals s1: 14 beats
-  visuals s2: 15 beats
-  visuals s3: 14 beats
-  visuals s4: 15 beats
-  visuals s5: 12 beats
-  visuals s6: 10 beats
-Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
-  [gemini] gemini-3.8-flash ok (505 chars)
-  short 21-60s hook=42 This Walkie-Talkie Connects Across Decades
-  short 160-190s hook=45 The Dark Reality of Time Travel in Signal
-   gemini-3.8-flash-tts: suspicious pace 82 wpm
-  short0: 47.9s
-  short1: 37.1s
+  visuals s2: 14 beats
+  visuals s3: 18 beats
+  visuals s4: 14 beats
+  visuals s5: 14 beats
+  visuals s6: 13 beats
+  [gemini] gemini-3.8-flash ok (576 chars)
+  short 0-43s hook=41 The Most Unhinged Movie Premise of the Year
+  short 64-104s hook=40 Can High Society Tell Art From Crime?
+   gemini-3.8-flash-tts: suspicious pace 70 wpm
+  short0: 51.6s
+   gemini-3.8-flash-tts: suspicious pace 25 wpm
+  short1: 48.6s
 Uploading media to Zernio
-Zernio post: 6b1c4f1ea88a3f4b4669f62a
+Zernio post: 6b1d8fdd6891e879ff60325d
 Uploading media to Zernio
-Zernio post: 6b1c5053279f3882fef3e440
+Zernio post: 6b1d9113cd5e5c0d33561e74
 Uploading media to Zernio
-Zernio post: 6b1c5188ccf02cfcfb1f991e
-DONE Signal: Kdrama Review & Series Breakdown None
-result: failure | Fri Dec 11 19:44:59 UTC 2026
+Zernio post: 6b1d924805c748cc3b77c97f
+DONE The Gallerist Breakdown: The R-Rated Miami Satire None
+result: failure | Sat Dec 12 18:33:30 UTC 2026
