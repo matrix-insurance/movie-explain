@@ -1,49 +1,48 @@
-Fetching TMDB details: The Gallerist
-Writing script for: The Gallerist
+Fetching TMDB details: Wildwood
+Writing script for: Wildwood
 Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
-  [gemini] gemini-3.8-flash ok (19602 chars)
-Review pass 1 (words=1101)
-  [gemini] gemini-3.8-flash ok (19720 chars)
-  [gemini] gemini-3.8-flash ok (1249 chars)
-  title  86 The Gallerist Breakdown: The R-Rated Miami Satire  issues=['mobile', 'no-number']
-  title  86 The Gallerist Breakdown: Dark Comedy Explained  issues=['mobile', 'no-number']
-  title  86 The Gallerist Breakdown: Cathy Yan's New Movie  issues=['mobile', 'no-number']
-Final words: 1095 sections: 7
+  [gemini] gemini-3.8-flash ok (16688 chars)
+Review pass 1 (words=1091)
+  [gemini] gemini-3.8-flash ok (17593 chars)
+  [gemini] gemini-3.8-flash ok (1230 chars)
+  title 106 Wildwood Movie Breakdown: LAIKA Goes PG-13  issues=['mobile']
+  title 100 Wildwood Movie Breakdown: What to Expect  issues=['no-number']
+  title 100 Wildwood: Dark Animated Movie Breakdown  issues=['no-number']
+Final words: 1207 sections: 7
   voice s0: gemini gemini-3.8-flash-tts (Puck)
-  voice s0: 57.0s
+  voice s0: 65.9s
   voice s1: gemini gemini-3.8-flash-tts (Puck)
-  voice s1: 65.4s
+  voice s1: 66.6s
   voice s2: gemini gemini-3.8-flash-tts (Puck)
-  voice s2: 55.7s
+  voice s2: 70.3s
   voice s3: gemini gemini-3.8-flash-tts (Puck)
-  voice s3: 68.3s
+  voice s3: 62.4s
   voice s4: gemini gemini-3.8-flash-tts (Puck)
-  voice s4: 56.1s
+  voice s4: 69.3s
   voice s5: gemini gemini-3.8-flash-tts (Puck)
-  voice s5: 56.6s
+  voice s5: 62.1s
   voice s6: gemini gemini-3.8-flash-tts (Puck)
-  voice s6: 43.7s
+  voice s6: 53.0s
   aligning captions (whisper)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  visuals s0: 11 beats
-  visuals s1: 14 beats
+  visuals s0: 13 beats
+  visuals s1: 13 beats
   visuals s2: 14 beats
-  visuals s3: 18 beats
+  visuals s3: 14 beats
   visuals s4: 14 beats
-  visuals s5: 14 beats
-  visuals s6: 13 beats
-  [gemini] gemini-3.8-flash ok (576 chars)
-  short 0-43s hook=41 The Most Unhinged Movie Premise of the Year
-  short 64-104s hook=40 Can High Society Tell Art From Crime?
-   gemini-3.8-flash-tts: suspicious pace 70 wpm
-  short0: 51.6s
-   gemini-3.8-flash-tts: suspicious pace 25 wpm
-  short1: 48.6s
+  visuals s5: 12 beats
+  visuals s6: 11 beats
+  [gemini] gemini-3.8-flash ok (577 chars)
+  short 11-58s hook=38 The Chilling Opening Setup of Wildwood
+  short 99-132s hook=38 Why Wildwood Is Nothing Like Disney
+   gemini-3.8-flash-tts: suspicious pace 45 wpm
+  short0: 55.2s
+  short1: 39.2s
 Uploading media to Zernio
-Zernio post: 6b1d8fdd6891e879ff60325d
+Zernio post: 6b1ed93056beb1e4e8aa2c86
 Uploading media to Zernio
-Zernio post: 6b1d9113cd5e5c0d33561e74
+Zernio post: 6b1eda69ed7caa5f600555a4
 Uploading media to Zernio
-Zernio post: 6b1d924805c748cc3b77c97f
-DONE The Gallerist Breakdown: The R-Rated Miami Satire None
-result: failure | Sat Dec 12 18:33:30 UTC 2026
+Zernio post: 6b1edb9e3acdc8bd29077cc8
+DONE Wildwood Movie Breakdown: LAIKA Goes PG-13 None
+result: failure | Sun Dec 13 17:58:41 UTC 2026
