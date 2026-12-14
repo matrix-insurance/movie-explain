@@ -1,48 +1,48 @@
-Fetching TMDB details: Wildwood
-Writing script for: Wildwood
+Fetching TMDB details: The Hunger Games: Sunrise on the Reaping
+Writing script for: The Hunger Games: Sunrise on the Reaping
 Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
-  [gemini] gemini-3.8-flash ok (16688 chars)
-Review pass 1 (words=1091)
-  [gemini] gemini-3.8-flash ok (17593 chars)
-  [gemini] gemini-3.8-flash ok (1230 chars)
-  title 106 Wildwood Movie Breakdown: LAIKA Goes PG-13  issues=['mobile']
-  title 100 Wildwood Movie Breakdown: What to Expect  issues=['no-number']
-  title 100 Wildwood: Dark Animated Movie Breakdown  issues=['no-number']
-Final words: 1207 sections: 7
+  [gemini] gemini-3.8-flash ok (19002 chars)
+Review pass 1 (words=1155)
+  [gemini] gemini-3.8-flash ok (18926 chars)
+  [gemini] gemini-3.8-flash ok (1381 chars)
+  title 106 Sunrise on the Reaping Breakdown: The 50th Games  issues=['mobile']
+  title 104 Sunrise on the Reaping Breakdown: District 12 Dark Prequel  issues=['mobile']
+  title  86 Sunrise on the Reaping Breakdown: Why Fans Are Tuning In  issues=['mobile', 'no-number']
+Final words: 1146 sections: 7
   voice s0: gemini gemini-3.8-flash-tts (Puck)
-  voice s0: 65.9s
+  voice s0: 55.6s
   voice s1: gemini gemini-3.8-flash-tts (Puck)
-  voice s1: 66.6s
+  voice s1: 58.2s
   voice s2: gemini gemini-3.8-flash-tts (Puck)
-  voice s2: 70.3s
+  voice s2: 53.1s
   voice s3: gemini gemini-3.8-flash-tts (Puck)
-  voice s3: 62.4s
-  voice s4: gemini gemini-3.8-flash-tts (Puck)
-  voice s4: 69.3s
+  voice s3: 67.0s
+  voice s4: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s4: 71.8s
   voice s5: gemini gemini-3.8-flash-tts (Puck)
-  voice s5: 62.1s
+  voice s5: 54.3s
   voice s6: gemini gemini-3.8-flash-tts (Puck)
-  voice s6: 53.0s
+  voice s6: 60.5s
   aligning captions (whisper)
 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-  visuals s0: 13 beats
+  visuals s0: 11 beats
   visuals s1: 13 beats
-  visuals s2: 14 beats
-  visuals s3: 14 beats
+  visuals s2: 12 beats
+  visuals s3: 15 beats
   visuals s4: 14 beats
-  visuals s5: 12 beats
-  visuals s6: 11 beats
-  [gemini] gemini-3.8-flash ok (577 chars)
-  short 11-58s hook=38 The Chilling Opening Setup of Wildwood
-  short 99-132s hook=38 Why Wildwood Is Nothing Like Disney
-   gemini-3.8-flash-tts: suspicious pace 45 wpm
-  short0: 55.2s
-  short1: 39.2s
+  visuals s5: 11 beats
+  visuals s6: 13 beats
+  [gemini] gemini-3.8-flash ok (529 chars)
+  short 55-99s hook=40 Why Panem's 50th Hunger Games Was The Most Terrifying
+  short 265-305s hook=42 How The Capitol Turns Slaughter Into Entertainment
+  short0: 50.4s
+   gemini-3.8-flash-tts: suspicious pace 25 wpm
+  short1: 48.2s
 Uploading media to Zernio
-Zernio post: 6b1ed93056beb1e4e8aa2c86
+Zernio post: 6b20402c7c4b230323585b49
 Uploading media to Zernio
-Zernio post: 6b1eda69ed7caa5f600555a4
+Zernio post: 6b20416464afa65bf518a804
 Uploading media to Zernio
-Zernio post: 6b1edb9e3acdc8bd29077cc8
-DONE Wildwood Movie Breakdown: LAIKA Goes PG-13 None
-result: failure | Sun Dec 13 17:58:41 UTC 2026
+Zernio post: 6b204298769d2a2446ae0d69
+DONE Sunrise on the Reaping Breakdown: The 50th Games None
+result: failure | Mon Dec 14 19:30:18 UTC 2026
