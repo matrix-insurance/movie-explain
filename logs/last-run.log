@@ -1,2 +1,61 @@
-trending: added ['Bad Day (movie, TMDB 1515392)', 'Proxies (movie, TMDB 1623160)', 'I Play Rocky (movie, TMDB 1286656)', 'Paper Tiger (movie, TMDB 1381273)', 'Klara and the Sun (movie, TMDB 858035)', 'Resident Evil (movie, TMDB 1423191)']
-result: success | Tue Dec 15 11:03:09 UTC 2026
+Fetching TMDB details: Trinity
+Writing script for: Trinity
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (19193 chars)
+Review pass 1 (words=1088)
+  [gemini] gemini-3.8-flash ok (19610 chars)
+  [gemini] gemini-3.8-flash ok (1236 chars)
+  title 104 Why Trinity Is A HIT: Full Series Review  issues=['no-number']
+  title 100 Trinity Spoiler-Free Series Review  issues=['no-number']
+  title 100 Trinity Series Review & Plot Analysis  issues=['no-number']
+Final words: 1185 sections: 7
+  voice s0: gemini gemini-3.8-flash-tts (Puck)
+  voice s0: 64.5s
+  voice s1: gemini gemini-3.8-flash-tts (Puck)
+  voice s1: 58.7s
+  voice s2: gemini gemini-3.8-flash-tts (Puck)
+  voice s2: 69.3s
+  voice s3: gemini gemini-3.8-flash-tts (Puck)
+  voice s3: 64.1s
+  voice s4: gemini gemini-3.8-flash-tts (Puck)
+  voice s4: 57.5s
+  voice s5: gemini gemini-3.8-flash-tts (Puck)
+  voice s5: 57.0s
+  voice s6: gemini gemini-3.8-flash-tts (Puck)
+  voice s6: 52.7s
+  aligning captions (whisper)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  visuals s0: 13 beats
+  visuals s1: 12 beats
+  visuals s2: 14 beats
+  visuals s3: 13 beats
+  visuals s4: 12 beats
+  visuals s5: 11 beats
+  visuals s6: 11 beats
+  [gemini] gemini-3.8-flash ok (507 chars)
+  short 20-63s hook=39 Is Her Boss Behind a Global Crisis?
+  short 129-160s hook=39 Richard Madden's Most Dangerous Role Yet
+   gemini-3.8-flash-tts: suspicious pace 40 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 100 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 46 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 46 wpm
+   gemini-3.8-flash-tts: suspicious pace 25 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 103 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 59 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 59 wpm
+   gemini-3.8-flash-tts: suspicious pace 29 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 108 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 59 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 59 wpm
+   gemini-3.8-flash-tts: suspicious pace 25 wpm
+  short0: 52.1s
+   gemini-3.1-flash-tts-preview: suspicious pace 102 wpm
+  short1: 39.2s
+Uploading media to Zernio
+Zernio post: 6b21cb221c9d8bee2a1f20af
+Uploading media to Zernio
+Zernio post: 6b21cc5b9a13912d458fed93
+Uploading media to Zernio
+Zernio post: 6b21cd91b7013dfc864cf905
+DONE Why Trinity Is A HIT: Full Series Review None
+result: failure | Tue Dec 15 23:35:33 UTC 2026
