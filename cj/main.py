@@ -7,6 +7,8 @@ import csv
 import json
 import os
 import re
+import subprocess
+import time
 from datetime import date, datetime, timedelta
 
 from . import assemble, config, script as scriptmod, tmdb, upload, voice
@@ -14,9 +16,16 @@ from . import assemble, config, script as scriptmod, tmdb, upload, voice
 
 def next_row():
     rows = list(csv.DictReader(open(config.TOPICS_CSV, encoding="utf-8")))
+    done_tmdb_ids = {r["tmdb_id"] for r in rows if r["status"].strip().lower() not in ("pending", "")}
     for r in rows:
-        if r["status"].strip().lower() == "pending":
-            return r
+        if r["status"].strip().lower() != "pending":
+            continue
+        if r["tmdb_id"] in done_tmdb_ids:
+            # Same title already published under another row (e.g. an older status update that never made
+            # it back to this file) - skip it instead of uploading the same title a second time.
+            print(f"  skipping '{r['title']}' - this tmdb_id already has a non-pending row, looks like a duplicate")
+            continue
+        return r
     raise SystemExit("No pending titles left in topics.csv. Run with --topic TRENDING to pull more, "
                      "or add a row yourself (title,tmdb_id,media_type,status=pending).")
 
@@ -31,6 +40,37 @@ def mark_row(row_id, status, url=""):
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
+
+
+def _persist_status():
+    """Commit+push topics.csv RIGHT NOW, the instant a title is marked done - not at the end of the job.
+    This used to happen only in the workflow's very last step, so any crash, timeout, or git-push race in
+    between left topics.csv saying "pending" even though the video was already uploaded; the next run (or
+    a day later) would then pick the same row again and upload the SAME title a second time. Pushing here,
+    immediately after upload, closes that window almost completely."""
+    root = str(config.ROOT)
+
+    def run(*cmd):
+        return subprocess.run(["git", *cmd], cwd=root, capture_output=True, text=True)
+
+    run("config", "user.name", "cj-bot")
+    run("config", "user.email", "cj-bot@users.noreply.github.com")
+    run("add", "topics.csv")
+    c = run("commit", "-m", "topics.csv: mark published (immediate, to prevent re-upload)")
+    if c.returncode != 0 and "nothing to commit" not in (c.stdout + c.stderr).lower():
+        print("  status commit warning:", (c.stdout + c.stderr).strip()[:300])
+    for attempt in range(5):
+        p = run("pull", "--rebase", "-q")
+        if p.returncode != 0:
+            run("rebase", "--abort")
+            time.sleep(5 * (attempt + 1))
+            continue
+        push = run("push")
+        if push.returncode == 0:
+            return
+        time.sleep(5 * (attempt + 1))
+    print("  WARNING: could not push the 'already uploaded' status for this title - "
+          "if a run crashes before the final save step, it may get re-uploaded. Check topics.csv manually.")
 
 
 def release_time():
@@ -82,6 +122,7 @@ def main():
         scriptmod.diagnose()
         raise SystemExit(0)
 
+    subprocess.run(["git", "pull", "--rebase", "-q"], cwd=str(config.ROOT), capture_output=True)  # freshest topics.csv
     row = next_row()
     title, tmdb_id, media_type = row["title"], row["tmdb_id"], row["media_type"]
     slug = re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-")[:60]
@@ -132,6 +173,10 @@ def main():
         release = release_time()
         post_id, url = upload.upload(str(video), str(thumb), s["title"], desc, s.get("tags", []),
                                      scheduled_for=release.isoformat(timespec="minutes"))
+        # Mark + push THIS INSTANT, before anything else - the main video is now live on YouTube and must
+        # never be re-uploaded, even if a short's upload or a later step crashes the rest of this run.
+        mark_row(row["id"], "scheduled", url or str(post_id))
+        _persist_status()
         for i, (sh, f, t) in enumerate(short_files):
             when = (release + timedelta(days=1 + i)).replace(hour=16)
             sdesc = f"{sh['title']}\n\nFull breakdown on the channel: {s['title']}\n#shorts #movies #tvshows"
@@ -141,9 +186,9 @@ def main():
                 short_urls.append((sh["title"], when, surl or spid))
             except Exception as e:
                 print("  short upload failed:", e)
-        mark_row(row["id"], "scheduled", url or str(post_id))
     else:
         mark_row(row["id"], "rendered", "")
+        _persist_status()
     for i, (sh, f, t) in enumerate(short_files):
         (outdir / f"short{i}.jpg").write_bytes(t.read_bytes())
 

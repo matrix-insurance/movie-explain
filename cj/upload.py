@@ -62,7 +62,7 @@ def upload(video, thumb, title, description, tags, scheduled_for=None):
                 "visibility": os.environ.get("YT_VISIBILITY", "private"),
                 "categoryId": "24",  # Entertainment
                 "madeForKids": False,
-                "containsSyntheticMedia": False,  # poster stills + stock footage + narration, no fake people/events
+                "containsSyntheticMedia": False,  # official poster/backdrop/cast stills + narration, no fake people/events
             },
         }],
     }
