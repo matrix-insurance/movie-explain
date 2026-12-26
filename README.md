@@ -58,3 +58,6 @@ video mein halki awaaz mein ek track laga degi.
 ## Manually ek specific movie/show add karna
 `topics.csv` mein naya row add karein: `id,title,tmdb_id,media_type,pending,,` - `tmdb_id` aur `media_type`
 (`movie` ya `tv`) themoviedb.org par uss title ki page ke URL se mil jayenge.
+
+## Only what is trending now
+Every day at 7:30 AM (Pakistan) the pipeline pulls TMDB's trending list (today + this week), ranked by popularity, and keeps only NEW titles: movies released in the last ~4 months or coming within 6 weeks, series with an episode in the last ~3 months or one due within a month. Old classics that trend for a holiday or anniversary are skipped (listed in `research/trending-<date>.md`). Before each video, the newest pending title is re-checked: if it has dropped out of TMDB trending or is older than 7 days in the queue, it is marked `stale` and the next one is used.

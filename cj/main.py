@@ -15,19 +15,41 @@ from . import assemble, config, script as scriptmod, tmdb, upload, voice
 
 
 def next_row():
-    rows = list(csv.DictReader(open(config.TOPICS_CSV, encoding="utf-8")))
-    done_tmdb_ids = {r["tmdb_id"] for r in rows if r["status"].strip().lower() not in ("pending", "")}
-    for r in rows:
+    """Newest pending title that is STILL trending on TMDB and still new; older ones are marked stale."""
+    from . import trending
+    rows = trending.read_rows()
+    done_tmdb_ids = {r["tmdb_id"] for r in rows if r["status"].strip().lower() not in ("pending", "", "stale")}
+    try:
+        now = trending.trending_now()
+    except Exception as e:
+        print("  could not re-check TMDB trending:", e)
+        now = None
+    pick, changed = None, False
+    for r in sorted(rows, key=lambda r: r.get("added", ""), reverse=True):
         if r["status"].strip().lower() != "pending":
             continue
         if r["tmdb_id"] in done_tmdb_ids:
-            # Same title already published under another row (e.g. an older status update that never made
-            # it back to this file) - skip it instead of uploading the same title a second time.
-            print(f"  skipping '{r['title']}' - this tmdb_id already has a non-pending row, looks like a duplicate")
+            print(f"  skipping '{r['title']}' - already made under another row")
             continue
-        return r
-    raise SystemExit("No pending titles left in topics.csv. Run with --topic TRENDING to pull more, "
-                     "or add a row yourself (title,tmdb_id,media_type,status=pending).")
+        if now is not None and r["tmdb_id"] not in now:
+            print(f"  stale: '{r['title']}' is no longer trending")
+            r["status"], changed = "stale", True
+            continue
+        try:
+            ok, why = trending.fresh(r["media_type"], tmdb.details(r["media_type"], r["tmdb_id"]))
+        except Exception:
+            ok, why = True, ""
+        if not ok:
+            print(f"  stale: '{r['title']}' ({why})")
+            r["status"], changed = "stale", True
+            continue
+        pick = r
+        break
+    if changed:
+        trending.write_rows(rows)
+    if pick:
+        return pick
+    raise SystemExit("No pending title is still trending. Run with --topic TRENDING to pull fresh ones.")
 
 
 def mark_row(row_id, status, url=""):

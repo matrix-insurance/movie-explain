@@ -16,7 +16,7 @@ on:
     paths: ["triggers/run.txt"]
   schedule:
     - cron: "0 3 * * *"     # every day 8 AM Pakistan time: make the next queued title's video
-    - cron: "0 14 * * 1,4"  # Mon/Thu 7 PM Pakistan time: pull fresh trending titles from TMDB
+    - cron: "30 2 * * *"    # every day 7:30 AM Pakistan time: pull fresh trending titles (before the video run)
 
 permissions:
   contents: write
@@ -67,7 +67,7 @@ jobs:
           mkdir -p logs
           TOPIC="${{ inputs.topic }}"
           if [ "${{ github.event_name }}" = "push" ]; then TOPIC="$(head -n1 triggers/run.txt | sed 's/^#.*//')"; fi
-          if [ "${{ github.event.schedule }}" = "0 14 * * 1,4" ]; then TOPIC="TRENDING"; fi
+          if [ "${{ github.event.schedule }}" = "30 2 * * *" ]; then TOPIC="TRENDING"; fi
           python -u -m cj.main --topic "$TOPIC" 2>&1 | tee logs/last-run.log
 
       - name: Keep the video for 14 days (download from this run)
