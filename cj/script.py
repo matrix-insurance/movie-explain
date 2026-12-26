@@ -267,7 +267,7 @@ def _sanitize(script):
             if t == "stock":
                 # legacy/model slip - generic stock is never allowed; replace with the title's own art
                 clean.append({"type": "poster", "pick": "backdrop", "caption": ""})
-            elif t in ("poster", "stat", "title"):
+            elif t in ("poster", "stat", "title", "stamp"):
                 if t == "poster" and v.get("pick") not in ("poster", "backdrop", "cast"):
                     v["pick"] = "backdrop"
                 clean.append(v)

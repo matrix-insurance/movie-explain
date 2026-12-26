@@ -93,6 +93,24 @@ def fmt(t):
     return f"{t // 60}:{t % 60:02d}"
 
 
+def _verdict(rating):
+    """A verdict label straight from TMDB's own numeric rating - never an invented opinion. Used only
+    to drive the closing "stamp" visual beat (Halftone Dossier style, see visuals.py)."""
+    try:
+        r = float(rating)
+    except (TypeError, ValueError):
+        return None
+    if r <= 0:
+        return None
+    if r >= 7.5:
+        return "MUST WATCH"
+    if r >= 6.0:
+        return "WORTH IT"
+    if r >= 4.5:
+        return "MIXED BAG"
+    return "YOUR CALL"
+
+
 def description(s, title_url=""):
     lines = [s["description"].strip(), "", "Chapters:"]
     for i, sec in enumerate(s["sections"]):
@@ -100,7 +118,7 @@ def description(s, title_url=""):
     lines += ["", f"{s.get('comment_question', '')}", "", "Source: TMDB (The Movie Database)."]
     if title_url:
         lines.append(f"More info: {title_url}")
-    lines += ["", "Images used are official poster/backdrop stills; no footage from the film or show is used.",
+    lines += ["", "Images used are official poster/backdrop/cast stills; no footage from the film or show is used.",
               "", "#movies #tvshows #entertainment"]
     return "\n".join(lines)
 
@@ -150,6 +168,13 @@ def main():
     else:
         s = scriptmod.make_script(title, media_type, release_date, facts)
         sp.write_text(json.dumps(s, indent=2))
+    verdict = _verdict(d.get("vote_average"))
+    if verdict and s["sections"]:
+        last_visuals = s["sections"][-1]["visuals"]
+        if not any(v.get("type") == "stamp" for v in last_visuals):
+            rating = d.get("vote_average")
+            last_visuals.append({"type": "stamp", "text": verdict,
+                                  "sub": f"{rating:.1f}/10 TMDB" if rating else "TMDB"})
     (work / "script.json").write_text(json.dumps(s, indent=2))
 
     narration, words, total = voice.narrate(s, work)

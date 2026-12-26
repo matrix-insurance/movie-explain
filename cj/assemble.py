@@ -25,7 +25,7 @@ def plan_beats(script):
             i += 1
         weights = []
         for b in beats:
-            weights.append({"stat": 0.8, "title": 0.55}.get(b["type"], 1.0))
+            weights.append({"stat": 0.8, "title": 0.55, "stamp": 0.6}.get(b["type"], 1.0))
         total_w = sum(weights)
         durs = [d * w / total_w for w in weights]
         durs = [round(x * config.FPS) / config.FPS for x in durs]

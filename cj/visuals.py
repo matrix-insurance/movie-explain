@@ -4,7 +4,15 @@ numerals next to tiny technical notes, grid rules, and snap/wipe entrances inste
 Picked (from the Lemo-Opuscar style library) as the best fit for a text-heavy movie/show "hook -
 stat - verdict" breakdown channel. Every beat is built from the title's OWN official TMDB art -
 poster, backdrop or cast photo - sitting as the grid's "artifact" half of a spread. There is no
-generic stock imagery anywhere in this pipeline: nothing on screen is unrelated to the title."""
+generic stock imagery anywhere in this pipeline: nothing on screen is unrelated to the title.
+
+Two touches are borrowed from a second Lemo-Opuscar style, Halftone Dossier (a retro print case-file
+look), to give the channel's closing verdict more punch: a halftone dot screen printed into the
+shadows of every poster/backdrop still (so the art reads as "entertainment press", not a flat photo),
+and a tilted, worn-ink "stamp" that slams onto the grid for the final verdict, carrying only a real
+TMDB rating - never an invented opinion."""
+import math
+import random
 import subprocess
 from pathlib import Path
 
@@ -134,6 +142,97 @@ def _caption_poster(img_path, caption, out_png):
     return out_png
 
 
+def _hex_rgb(h):
+    h = h.lstrip("#")
+    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def _halftone_duotone(img: Image.Image, step=16, ink_hex=None, strength=0.75):
+    """Borrowed from Halftone Dossier: a classic rotated dot-screen printed into the photo's OWN
+    shadows (bigger ink dots where it's already dark, none in the highlights) - baked once into the
+    still before Ken Burns, so it costs nothing per frame. The colour photo stays fully readable;
+    it just now reads as press print instead of a flat screenshot."""
+    ink = _hex_rgb(ink_hex or config.INK)
+    base = img.convert("RGBA")
+    w, h = base.size
+    gray = np.asarray(base.convert("L"), dtype=np.float32) / 255.0
+    angle = math.radians(18)
+    cos_a, sin_a = math.cos(angle), math.sin(angle)
+    dots = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    dd = ImageDraw.Draw(dots)
+    diag = int((w ** 2 + h ** 2) ** 0.5)
+    for gy in range(-diag, diag, step):
+        for gx in range(-diag, diag, step):
+            cx = gx * cos_a - gy * sin_a + w / 2
+            cy = gx * sin_a + gy * cos_a + h / 2
+            ix, iy = int(cx), int(cy)
+            if not (0 <= ix < w and 0 <= iy < h):
+                continue
+            lum = float(gray[iy, ix])
+            if lum > 0.62:  # highlights/midtones stay clean photo - dots only print into the shadows
+                continue
+            density = (0.62 - lum) / 0.62
+            r = density * step * 0.56 * strength
+            if r < 0.6:
+                continue
+            a = int(200 * min(1.0, density * 1.3))
+            dd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=ink + (a,))
+    return Image.alpha_composite(base, dots).convert("RGB")
+
+
+def _stamp_layer(beat):
+    """Halftone Dossier's signature move, reserved for this channel's closing verdict only: a tilted,
+    worn-ink rubber stamp. text/sub come straight from a real TMDB rating (see main.py) - never an
+    invented opinion."""
+    text = (beat.get("text") or "").upper()
+    sub = beat.get("sub", "")
+    tmp_img = Image.new("RGB", (10, 10))
+    d = ImageDraw.Draw(tmp_img)
+    font = _font(118)
+    bbox = d.textbbox((0, 0), text, font=font)
+    tw, th = bbox[2] - bbox[0], bbox[3] - bbox[1]
+    pad_x, pad_y = 90, 70
+    sw, sh = int(tw + pad_x * 2), int(th + pad_y * 2 + (46 if sub else 0))
+    stamp = Image.new("RGBA", (sw, sh), (0, 0, 0, 0))
+    sd = ImageDraw.Draw(stamp)
+    sd.rounded_rectangle([10, 10, sw - 10, sh - 10], radius=22, outline=config.SIGNAL, width=11)
+    sd.rounded_rectangle([26, 26, sw - 26, sh - 26], radius=12, outline=config.SIGNAL, width=4)
+    sd.text((sw / 2 - bbox[0] - tw / 2, pad_y - bbox[1]), text, font=font, fill=config.SIGNAL)
+    if sub:
+        sf = _mono(32)
+        sbbox = d.textbbox((0, 0), sub.upper(), font=sf)
+        sd.text((sw / 2 - (sbbox[2] - sbbox[0]) / 2, sh - pad_y - 6), sub.upper(), font=sf, fill=config.SIGNAL)
+    # worn-ink grain: knock small random holes out of the stamp's alpha
+    alpha = np.array(stamp.split()[3], dtype=np.float32)
+    rng = np.random.RandomState(7)
+    alpha *= (rng.random(alpha.shape) > 0.07)
+    stamp.putalpha(Image.fromarray(alpha.astype(np.uint8)))
+    return stamp.rotate(-7, expand=True, resample=Image.BICUBIC)
+
+
+def _stamp_slam(base_img: Image.Image, stamp_img: Image.Image, frames, out_mp4: Path):
+    """Stamp-slam entrance: scales in from ~2.6x with one small overshoot bounce, then holds - the one
+    deliberate departure from this channel's usual snap/wipe grammar, used only for the verdict stamp."""
+    proc = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
+                             "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", *X264, str(out_mp4)],
+                            stdin=subprocess.PIPE)
+    slam = min(10, max(1, frames - 2))
+    cx, cy = W // 2, H // 2
+    for i in range(frames):
+        if i < slam:
+            t = (i + 1) / slam
+            scale = 2.6 - 1.6 * min(t, 0.8) / 0.8 if t <= 0.8 else 1.0 - 0.055 * math.sin((t - 0.8) / 0.2 * math.pi)
+        else:
+            scale = 1.0
+        frame = base_img.copy()
+        sw, sh = max(1, int(stamp_img.width * scale)), max(1, int(stamp_img.height * scale))
+        s = stamp_img.resize((sw, sh), Image.BICUBIC)
+        frame.paste(s, (cx - sw // 2, cy - sh // 2), s)
+        proc.stdin.write(np.asarray(frame.convert("RGB"), dtype=np.uint8).tobytes())
+    proc.stdin.close()
+    proc.wait()
+
+
 def _spread_poster(img_path, caption, out_png, left_w=None):
     """The grid's "spread" move: a left programme page (ink, a thin technical note, the signal
     rule) and a right artifact page (the actual poster/backdrop still) - so the title's own art
@@ -148,6 +247,7 @@ def _spread_poster(img_path, caption, out_png, left_w=None):
     cl = (art.width - art_w) // 2
     ct = (art.height - art_h) // 2
     art = art.crop((cl, ct, cl + art_w, ct + art_h))
+    art = _halftone_duotone(art)
     img.paste(art, (left_w, 0))
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, 10, H], fill=config.SIGNAL)
@@ -229,6 +329,11 @@ def render_beat(beat, dur, out_mp4: Path, poster: "tmdb.Poster", posters, backdr
         _spread_poster(path, beat.get("caption", ""), labeled, crop_left)
         _ken_burns_spread(labeled, crop_left, frames, out_mp4, tmp / (out_mp4.stem + "_art.jpg"))
         return
+    if t == "stamp":
+        base_img, _ = _grid_bg(signal_bar=True)
+        stamp_img = _stamp_layer(beat)
+        _stamp_slam(base_img, stamp_img, frames, out_mp4)
+        return
     base_img, _ = _grid_bg(signal_bar=(t == "title"))
     full_png = tmp / (out_mp4.stem + "_full.png")
     (stat_card if t == "stat" else title_card)(beat, full_png)
@@ -281,6 +386,7 @@ def thumbnail(script, backdrop_path, out_jpg: Path):
         art = art.resize((int(art.width * scale) + 1, int(art.height * scale) + 1))
         cl, ct = (art.width - art_w) // 2, (art.height - art_h) // 2
         art = art.crop((cl, ct, cl + art_w, ct + art_h))
+        art = _halftone_duotone(art, step=10)
         img.paste(art, (art_x, 0))
     except Exception as e:
         print("  thumbnail bg fallback:", e)
