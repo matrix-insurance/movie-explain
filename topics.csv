@@ -1,25 +1,31 @@
-id,title,tmdb_id,media_type,status,date,youtube_url
-t1204-1137888,The Man with the Bag,1137888,movie,scheduled,2026-12-04,6b134f0dfbfc41ff999bb8b5
-t1204-1255833,Whalefall,1255833,movie,scheduled,2026-12-05,6b13feb1ca10a57d8c39ba92
-t1204-969681,Spider-Man: Brand New Day,969681,movie,scheduled,2026-12-06,6b153041b2ce002f70ecec18
-t1204-1368337,The Odyssey,1368337,movie,scheduled,2026-12-06,6b15518c48d111e03a99d7b6
-t1204-1400940,Clayface,1400940,movie,scheduled,2026-12-08,6b1817ff5bfba8b4cb4199ef
-t1204-171802,Blade Runner 2099,171802,tv,scheduled,2026-12-09,6b199c937f4bdf67019cf662
-t1208-64840,Signal,64840,tv,scheduled,2026-12-11,6b1c4f1ea88a3f4b4669f62a
-t1208-1379537,The Gallerist,1379537,movie,scheduled,2026-12-12,6b1d8fdd6891e879ff60325d
-t1208-791523,Wildwood,791523,movie,scheduled,2026-12-13,6b1ed93056beb1e4e8aa2c86
-t1208-1300968,The Hunger Games: Sunrise on the Reaping,1300968,movie,scheduled,2026-12-14,6b20402c7c4b230323585b49
-t1208-294607,Trinity,294607,tv,scheduled,2026-12-15,6b21cb221c9d8bee2a1f20af
-t1208-1588626,In a Holidaze,1588626,movie,scheduled,2026-12-26,6b2fc80e881841e6ac3fe313
-t1211-1437511,How to Rob a Bank,1437511,movie,pending,,
-t1211-1765072,You Can See Everything,1765072,movie,pending,,
-t1211-259909,Dexter: Resurrection,259909,tv,pending,,
-t1211-107113,Only Murders in the Building,107113,tv,pending,,
-t1211-1422041,LA BOLA NEGRA,1422041,movie,pending,,
-t1211-1058424,Hope,1058424,movie,pending,,
-t1215-1515392,Bad Day,1515392,movie,pending,,
-t1215-1623160,Proxies,1623160,movie,pending,,
-t1215-1286656,I Play Rocky,1286656,movie,pending,,
-t1215-1381273,Paper Tiger,1381273,movie,pending,,
-t1215-858035,Klara and the Sun,858035,movie,pending,,
-t1215-1423191,Resident Evil,1423191,movie,pending,,
+id,title,tmdb_id,media_type,status,date,youtube_url,added,why
+t1227-337372,Eshref Tek,337372,tv,pending,,,2026-12-27,new episode on 2026-12-29
+t1227-1003596,Avengers: Doomsday,1003596,movie,pending,,,2026-12-27,movie released 2026-12-16
+t1227-224377,Harry Potter,224377,tv,pending,,,2026-12-27,new episode on 2027-01-03
+t1227-1170608,Dune: Part Three,1170608,movie,pending,,,2026-12-27,movie released 2026-12-15
+t1227-1457866,THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH,1457866,movie,pending,,,2026-12-27,movie released 2026-11-24
+t1227-940009,Ray Gunn,940009,movie,pending,,,2026-12-27,movie released 2026-12-02
+t1204-1137888,The Man with the Bag,1137888,movie,scheduled,2026-12-04,6b134f0dfbfc41ff999bb8b5,2026-12-04,
+t1204-1255833,Whalefall,1255833,movie,scheduled,2026-12-05,6b13feb1ca10a57d8c39ba92,2026-12-04,
+t1204-969681,Spider-Man: Brand New Day,969681,movie,scheduled,2026-12-06,6b153041b2ce002f70ecec18,2026-12-04,
+t1204-1368337,The Odyssey,1368337,movie,scheduled,2026-12-06,6b15518c48d111e03a99d7b6,2026-12-04,
+t1204-1400940,Clayface,1400940,movie,scheduled,2026-12-08,6b1817ff5bfba8b4cb4199ef,2026-12-04,
+t1204-171802,Blade Runner 2099,171802,tv,scheduled,2026-12-09,6b199c937f4bdf67019cf662,2026-12-04,
+t1208-64840,Signal,64840,tv,scheduled,2026-12-11,6b1c4f1ea88a3f4b4669f62a,2026-12-08,
+t1208-1379537,The Gallerist,1379537,movie,scheduled,2026-12-12,6b1d8fdd6891e879ff60325d,2026-12-08,
+t1208-791523,Wildwood,791523,movie,scheduled,2026-12-13,6b1ed93056beb1e4e8aa2c86,2026-12-08,
+t1208-1300968,The Hunger Games: Sunrise on the Reaping,1300968,movie,scheduled,2026-12-14,6b20402c7c4b230323585b49,2026-12-08,
+t1208-294607,Trinity,294607,tv,scheduled,2026-12-15,6b21cb221c9d8bee2a1f20af,2026-12-08,
+t1208-1588626,In a Holidaze,1588626,movie,scheduled,2026-12-26,6b2fc80e881841e6ac3fe313,2026-12-08,
+t1211-1437511,How to Rob a Bank,1437511,movie,stale,,,2026-12-11,
+t1211-1765072,You Can See Everything,1765072,movie,stale,,,2026-12-11,
+t1211-259909,Dexter: Resurrection,259909,tv,stale,,,2026-12-11,
+t1211-107113,Only Murders in the Building,107113,tv,stale,,,2026-12-11,
+t1211-1422041,LA BOLA NEGRA,1422041,movie,stale,,,2026-12-11,
+t1211-1058424,Hope,1058424,movie,stale,,,2026-12-11,
+t1215-1515392,Bad Day,1515392,movie,stale,,,2026-12-15,
+t1215-1623160,Proxies,1623160,movie,stale,,,2026-12-15,
+t1215-1286656,I Play Rocky,1286656,movie,stale,,,2026-12-15,
+t1215-1381273,Paper Tiger,1381273,movie,stale,,,2026-12-15,
+t1215-858035,Klara and the Sun,858035,movie,stale,,,2026-12-15,
+t1215-1423191,Resident Evil,1423191,movie,stale,,,2026-12-15,
