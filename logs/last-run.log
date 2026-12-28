@@ -1,2 +1,78 @@
-trending: added ['Ghost Soldier', 'Jumanji: Open World', 'Ebenezer', 'The Cat in the Hat', 'Club Kid', 'Digger'] | skipped old: 0
-result: success | Mon Dec 28 10:14:20 UTC 2026
+Fetching TMDB details: Ghost Soldier
+Writing script for: Ghost Soldier
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (10539 chars)
+Review pass 1 (words=862)
+  [gemini] fallback: gemini-3.8-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] fallback: gemini-3.7-flash: HTTP 503 {
+  "error": {
+    "code": 503,
+    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",
+    "status": "UNAVAILABLE"
+  }
+}
+
+  [gemini] gemini-3.6-flash ok (11873 chars)
+  [gemini] gemini-3.8-flash ok (1277 chars)
+  title  90 Is Ghost Soldier WORTH Watching? Full Review  issues=['mobile', 'no-number']
+  title  88 Ghost Soldier Movie Review: Jim Caviezel Returns  issues=['mobile', 'no-number']
+  title  88 Ghost Soldier Movie Review: Fast-Paced Thrills  issues=['mobile', 'no-number']
+Final words: 1137 sections: 7
+  voice s0: gemini gemini-3.8-flash-tts (Puck)
+  voice s0: 95.5s
+   gemini-3.8-flash-tts: suspicious pace 103 wpm
+  voice s1: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s1: 73.2s
+   gemini-3.8-flash-tts: suspicious pace 109 wpm
+  voice s2: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s2: 72.3s
+   gemini-3.8-flash-tts: suspicious pace 103 wpm
+  voice s3: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s3: 67.5s
+   gemini-3.8-flash-tts: suspicious pace 109 wpm
+  voice s4: gemini gemini-3.1-flash-tts-preview (Puck)
+  voice s4: 73.8s
+  voice s5: gemini gemini-3.8-flash-tts (Puck)
+  voice s5: 82.2s
+  voice s6: gemini gemini-3.8-flash-tts (Puck)
+  voice s6: 74.6s
+  aligning captions (whisper)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  visuals s0: 19 beats
+  visuals s1: 15 beats
+  visuals s2: 14 beats
+  visuals s3: 13 beats
+  visuals s4: 15 beats
+  visuals s5: 16 beats
+  visuals s6: 15 beats
+  [gemini] gemini-3.8-flash ok (537 chars)
+  short 48-90s hook=38 Why Ghost Soldier Is the Ultimate Revenge Thriller
+  short 102-148s hook=49 Ghost Soldier: The 90-Minute Action Fix Fans Wanted
+   gemini-3.8-flash-tts: suspicious pace 24 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 103 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 25 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 25 wpm
+   gemini-3.8-flash-tts: suspicious pace 23 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 99 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 25 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 25 wpm
+   gemini-3.8-flash-tts: suspicious pace 24 wpm
+  short0: 51.2s
+   gemini-3.8-flash-tts: suspicious pace 24 wpm
+  short1: 54.5s
+Uploading media to Zernio
+Zernio post: 6b324c5808a910c2d5f7ee62
+  WARNING: could not push the 'already uploaded' status for this title - if a run crashes before the final save step, it may get re-uploaded. Check topics.csv manually.
+Uploading media to Zernio
+Zernio post: 6b324de06dab8eae9a2a6b7b
+Uploading media to Zernio
+Zernio post: 6b324f19480feb088e5c2ad8
+DONE Is Ghost Soldier WORTH Watching? Full Review None
+result: success | Mon Dec 28 12:04:38 UTC 2026
