@@ -113,12 +113,10 @@ def narrate(script, work):
         wav = vdir / f"s{i:02d}.wav"
         if not wav.exists():
             if engine == "gemini":
-                try:
-                    used = _gemini(sec["narration"], wav)
-                    print(f"  voice s{i}: gemini {used} ({GEMINI_VOICE})")
-                except RuntimeError as e:
-                    print("  !! falling back to edge-tts for this section:", str(e)[:200])
-                    _edge_wav(sec["narration"], wav)
+                from . import tts_guard
+                # short checked chunks: no mid-video dropouts (Gemini TTS can go silent or skip a sentence)
+                used = tts_guard.speak_section(sec["narration"], wav, lambda t, w: _gemini(t, w), _edge_wav, pause=PAUSE)
+                print(f"  voice s{i}: {used} ({GEMINI_VOICE})")
             else:
                 _edge_wav(sec["narration"], wav)
         d = duration(wav)
