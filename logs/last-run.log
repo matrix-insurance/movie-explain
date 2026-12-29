@@ -1,2 +1,122 @@
-trending: added ['Primetime'] | skipped old: 1
-result: success | Tue Dec 29 09:56:01 UTC 2026
+  stale: 'Primetime' is no longer trending
+Fetching TMDB details: Jumanji: Open World
+Writing script for: Jumanji: Open World
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (19862 chars)
+Review pass 1 (words=1159)
+  [gemini] gemini-3.8-flash ok (21437 chars)
+  [gemini] gemini-3.8-flash ok (1293 chars)
+  title 102 Jumanji: Open World Review: What To Know  issues=['no-number']
+  title  92 Jumanji: Open World Review: Worth Your Ticket?  issues=['mobile', 'no-number']
+  title  88 Jumanji: Open World Review: Real Life Chaos  issues=['mobile', 'no-number']
+Final words: 1403 sections: 7
+   gemini-3.8-flash-tts: suspicious pace 85 wpm
+   gemini-3.8-flash-tts: suspicious pace 86 wpm
+  voice s0: gemini-3.1-flash-tts-preview (Puck)
+  voice s0: 90.2s
+   gemini-3.8-flash-tts: suspicious pace 87 wpm
+   gemini-3.8-flash-tts: suspicious pace 91 wpm
+  voice s1: gemini-3.1-flash-tts-preview (Puck)
+  voice s1: 98.7s
+   gemini-3.8-flash-tts: suspicious pace 73 wpm
+   gemini-3.8-flash-tts: suspicious pace 86 wpm
+  voice s2: gemini-3.1-flash-tts-preview (Puck)
+  voice s2: 90.8s
+   gemini-3.8-flash-tts: suspicious pace 82 wpm
+   gemini-3.8-flash-tts: suspicious pace 86 wpm
+  voice s3: gemini-3.1-flash-tts-preview (Puck)
+  voice s3: 93.5s
+   gemini-3.8-flash-tts: suspicious pace 72 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 83 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 83 wpm
+   gemini-3.8-flash-tts: suspicious pace 80 wpm
+   gemini-3.8-flash-tts: suspicious pace 30 wpm
+  voice s4: gemini-3.1-flash-tts-preview (Puck)
+  voice s4: 88.3s
+   gemini-3.8-flash-tts: suspicious pace 82 wpm
+   gemini-3.8-flash-tts: suspicious pace 87 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 95 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 95 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 86 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 86 wpm
+   gemini-3.8-flash-tts: suspicious pace 87 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 87 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 87 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 92 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 92 wpm
+   gemini-3.8-flash-tts: suspicious pace 84 wpm
+   gemini-3.8-flash-tts: suspicious pace 26 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 28 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 28 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 28 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 28 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 25 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 25 wpm
+  voice s5: gemini-3.1-flash-tts-preview (Puck)
+  voice s5: 80.8s
+   gemini-3.8-flash-lite-tts: suspicious pace 102 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 102 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 73 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 73 wpm
+   gemini-3.8-flash-tts: suspicious pace 67 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 74 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 74 wpm
+  voice s6: gemini-3.1-flash-tts-preview (Puck)
+  voice s6: 63.3s
+  aligning captions (whisper)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  visuals s0: 18 beats
+  visuals s1: 19 beats
+  visuals s2: 18 beats
+  visuals s3: 18 beats
+  visuals s4: 17 beats
+  visuals s5: 16 beats
+  visuals s6: 13 beats
+  [gemini] gemini-3.8-flash ok (497 chars)
+  short 0-44s hook=37 When Jumanji Escapes Into Reality
+  short 134-175s hook=39 What If Video Game Rules Hit Real Life?
+   gemini-3.1-flash-tts-preview: suspicious pace 97 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 35 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 35 wpm
+  short0: 52.8s
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+   gemini-3.8-flash-tts: suspicious pace 24 wpm
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+   gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  short hook tts fallback: Gemini TTS failed: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  short1: 47.5s
+Uploading media to Zernio
+Zernio post: 6b339857c36ede5b296e8331
+  WARNING: could not push the 'already uploaded' status for this title - if a run crashes before the final save step, it may get re-uploaded. Check topics.csv manually.
+Uploading media to Zernio
+Zernio post: 6b3399eca48deaf98a9827a7
+Uploading media to Zernio
+Zernio post: 6b339b21037c38a88dbcd28e
+DONE Jumanji: Open World Review: What To Know None
+result: success | Tue Dec 29 11:41:14 UTC 2026
