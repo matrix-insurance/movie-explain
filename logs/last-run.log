@@ -1,2 +1,75 @@
-trending: added (nothing new) | skipped old: 2
-result: success | Thu Dec 31 09:47:25 UTC 2026
+Fetching TMDB details: Focker In-Law
+Writing script for: Focker In-Law
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (19366 chars)
+Review pass 1 (words=1142)
+  [gemini] gemini-3.8-flash ok (16039 chars)
+  [gemini] gemini-3.8-flash ok (1144 chars)
+  title 104 Focker In-Law Movie Review and Breakdown  issues=['no-number']
+  title 100 Focker In-Law Review: What to Expect  issues=['no-number']
+  title 100 Focker In-Law Breakdown: The New Dynamic  issues=['no-number']
+Final words: 1211 sections: 7
+   gemini-3.8-flash-tts: suspicious pace 85 wpm
+   gemini-3.8-flash-tts: suspicious pace 68 wpm
+  voice s0: gemini-3.1-flash-tts-preview (Puck)
+  voice s0: 79.7s
+   gemini-3.8-flash-tts: suspicious pace 78 wpm
+   gemini-3.8-flash-tts: suspicious pace 74 wpm
+  voice s1: gemini-3.1-flash-tts-preview (Puck)
+  voice s1: 76.0s
+   gemini-3.8-flash-tts: suspicious pace 84 wpm
+   gemini-3.8-flash-tts: suspicious pace 79 wpm
+  voice s2: gemini-3.1-flash-tts-preview (Puck)
+  voice s2: 82.6s
+   gemini-3.8-flash-tts: suspicious pace 83 wpm
+   gemini-3.8-flash-tts: suspicious pace 72 wpm
+  voice s3: gemini-3.1-flash-tts-preview (Puck)
+  voice s3: 77.2s
+   gemini-3.8-flash-tts: suspicious pace 71 wpm
+  voice s4: gemini-3.1-flash-tts-preview (Puck)
+  voice s4: 83.9s
+   gemini-3.8-flash-tts: suspicious pace 53 wpm
+  voice s5: gemini-3.1-flash-tts-preview (Puck)
+  voice s5: 67.1s
+   gemini-3.8-flash-tts: suspicious pace 99 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 107 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 107 wpm
+   gemini-3.8-flash-tts: suspicious pace 93 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 105 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 105 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 102 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 102 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 97 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 97 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 97 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 97 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 101 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 101 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 103 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 103 wpm
+  !! Gemini TTS failed: gemini-3.8-flash-lite-tts: suspicious pace 103 wpm; using the backup voice for this whole section
+  voice s6: backup voice (Puck)
+  voice s6: 53.0s
+  aligning captions (whisper)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  visuals s0: 16 beats
+  visuals s1: 16 beats
+  visuals s2: 16 beats
+  visuals s3: 16 beats
+  visuals s4: 17 beats
+  visuals s5: 13 beats
+  visuals s6: 13 beats
+  [gemini] gemini-3.8-flash ok (500 chars)
+  short 24-67s hook=40 Why Jack Burns Loves His New Daughter-in-Law
+  short 175-221s hook=39 Ariana Grande Joins the Fokker Family
+  short0: 51.5s
+  short1: 55.0s
+Uploading media to Zernio
+Zernio post: 6b3635d1bf164684331b95e5
+  WARNING: could not push the 'already uploaded' status for this title - if a run crashes before the final save step, it may get re-uploaded. Check topics.csv manually.
+Uploading media to Zernio
+Zernio post: 6b363756d88fe71cbc6a34fc
+Uploading media to Zernio
+Zernio post: 6b36388ffe00f77daee57aa4
+DONE Focker In-Law Movie Review and Breakdown None
+result: success | Thu Dec 31 11:17:26 UTC 2026
