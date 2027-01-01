@@ -1,2 +1,85 @@
-trending: added ['Godzilla Minus Zero'] | skipped old: 3
-result: success | Fri Jan  1 10:06:29 UTC 2027
+Fetching TMDB details: Godzilla Minus Zero
+Writing script for: Godzilla Minus Zero
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (13714 chars)
+Review pass 1 (words=844)
+  [gemini] gemini-3.8-flash ok (19087 chars)
+  [gemini] gemini-3.8-flash ok (1152 chars)
+  title  94 Godzilla Minus Zero Breakdown: Why It Is R-RATED  issues=['mobile', 'no-number']
+  title  90 Godzilla Minus Zero Breakdown: R-Rated Details  issues=['mobile', 'no-number']
+  title  90 Godzilla Minus Zero Breakdown: Sequel Explained  issues=['mobile', 'no-number']
+Final words: 1136 sections: 7
+   gemini-3.8-flash-tts: suspicious pace 87 wpm
+   gemini-3.8-flash-tts: suspicious pace 66 wpm
+  voice s0: gemini-3.1-flash-tts-preview (Puck)
+  voice s0: 80.6s
+   gemini-3.8-flash-tts: suspicious pace 86 wpm
+   gemini-3.8-flash-tts: suspicious pace 62 wpm
+  voice s1: gemini-3.1-flash-tts-preview (Puck)
+  voice s1: 85.0s
+   gemini-3.8-flash-tts: suspicious pace 83 wpm
+   gemini-3.8-flash-tts: suspicious pace 60 wpm
+  voice s2: gemini-3.1-flash-tts-preview (Puck)
+  voice s2: 80.4s
+   gemini-3.8-flash-tts: suspicious pace 92 wpm
+   gemini-3.8-flash-tts: suspicious pace 58 wpm
+  voice s3: gemini-3.1-flash-tts-preview (Puck)
+  voice s3: 74.1s
+   gemini-3.8-flash-tts: suspicious pace 65 wpm
+  voice s4: gemini-3.1-flash-tts-preview (Puck)
+  voice s4: 79.5s
+   gemini-3.8-flash-tts: suspicious pace 88 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 91 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 91 wpm
+   gemini-3.8-flash-tts: suspicious pace 87 wpm
+  voice s5: gemini-3.1-flash-tts-preview (Puck)
+  voice s5: 69.2s
+   gemini-3.8-flash-tts: suspicious pace 88 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 65 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 65 wpm
+   gemini-3.8-flash-tts: suspicious pace 59 wpm
+  voice s6: gemini-3.1-flash-tts-preview (Puck)
+  voice s6: 64.9s
+  aligning captions (whisper)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  visuals s0: 16 beats
+  visuals s1: 17 beats
+  visuals s2: 16 beats
+  visuals s3: 15 beats
+  visuals s4: 16 beats
+  visuals s5: 14 beats
+  visuals s6: 13 beats
+  [gemini] gemini-3.8-flash ok (575 chars)
+  short 18-55s hook=39 Godzilla Minus Zero: Hope Is Dangerous
+  short 320-366s hook=41 Why Godzilla Minus Zero Is Pure Horror
+   gemini-3.8-flash-tts: suspicious pace 22 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 103 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+   gemini-3.8-flash-tts: suspicious pace 21 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 100 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 26 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+  short hook tts fallback: Gemini TTS failed: gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+  short0: 43.9s
+   gemini-3.8-flash-tts: suspicious pace 25 wpm
+  short1: 55.7s
+Uploading media to Zernio
+Zernio post: 6b378c2358a76adc4e3c724f
+  WARNING: could not push the 'already uploaded' status for this title - if a run crashes before the final save step, it may get re-uploaded. Check topics.csv manually.
+Uploading media to Zernio
+Zernio post: 6b378da7adac82794a939e52
+Uploading media to Zernio
+Zernio post: 6b378edd04aeca0c731a3620
+DONE Godzilla Minus Zero Breakdown: Why It Is R-RATED None
+result: success | Fri Jan  1 11:37:57 UTC 2027
