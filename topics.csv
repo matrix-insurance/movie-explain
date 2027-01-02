@@ -1,5 +1,5 @@
 id,title,tmdb_id,media_type,status,date,youtube_url,added,why
-t0102-46195,MONOGATARI Series,46195,tv,pending,,,2027-01-02,episode aired 2026-12-31
+t0102-46195,MONOGATARI Series,46195,tv,scheduled,2027-01-02,6b38d7676023c1342f05e8bf,2027-01-02,episode aired 2026-12-31
 t0101-1381071,Godzilla Minus Zero,1381071,movie,scheduled,2027-01-01,6b378c2358a76adc4e3c724f,2027-01-01,movie released 2026-11-03
 t1230-1421903,Werwulf,1421903,movie,scheduled,2026-12-30,6b34e895fc94fb563708409f,2026-12-30,movie released 2026-12-24
 t1230-1400336,Focker In-Law,1400336,movie,scheduled,2026-12-31,6b3635d1bf164684331b95e5,2026-12-30,movie released 2026-11-21
