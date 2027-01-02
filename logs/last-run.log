@@ -1,2 +1,168 @@
-trending: added ['MONOGATARI Series'] | skipped old: 1
-result: success | Sat Jan  2 09:31:43 UTC 2027
+Fetching TMDB details: MONOGATARI Series
+Writing script for: MONOGATARI Series
+Gemini models (in order): ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.1-pro-preview-customtools', 'gemini-3.1-pro-preview']
+  [gemini] gemini-3.8-flash ok (15780 chars)
+Review pass 1 (words=1132)
+  [gemini] gemini-3.8-flash ok (19448 chars)
+  [gemini] gemini-3.8-flash ok (1198 chars)
+  title  86 Monogatari Series Explained: Why It Works  issues=['mobile', 'no-number']
+  title  86 The Monogatari Series Explained for Beginners  issues=['mobile', 'no-number']
+  title  86 Monogatari Series Explained: Oddities and Curses  issues=['mobile', 'no-number']
+Final words: 1146 sections: 8
+   gemini-3.8-flash-tts: suspicious pace 83 wpm
+   gemini-3.8-flash-tts: suspicious pace 52 wpm
+  voice s0: gemini-3.1-flash-tts-preview (Puck)
+  voice s0: 75.9s
+   gemini-3.8-flash-tts: suspicious pace 82 wpm
+   gemini-3.8-flash-tts: suspicious pace 68 wpm
+  voice s1: gemini-3.1-flash-tts-preview (Puck)
+  voice s1: 75.2s
+   gemini-3.8-flash-tts: suspicious pace 80 wpm
+   gemini-3.8-flash-tts: suspicious pace 55 wpm
+  voice s2: gemini-3.1-flash-tts-preview (Puck)
+  voice s2: 71.5s
+   gemini-3.8-flash-tts: suspicious pace 77 wpm
+   gemini-3.8-flash-tts: suspicious pace 49 wpm
+  voice s3: gemini-3.1-flash-tts-preview (Puck)
+  voice s3: 70.3s
+   gemini-3.8-flash-tts: suspicious pace 75 wpm
+   gemini-3.8-flash-tts: suspicious pace 60 wpm
+   gemini-3.1-flash-tts-preview: suspicious pace 106 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 59 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 59 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 57 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 57 wpm
+   gemini-3.8-flash-tts: suspicious pace 57 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 55 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 55 wpm
+   gemini-3.8-flash-tts: suspicious pace 56 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 56 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 56 wpm
+  voice s4: gemini-3.1-flash-tts-preview (Puck)
+  voice s4: 78.3s
+   gemini-3.8-flash-tts: suspicious pace 44 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 46 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 46 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 44 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 44 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 46 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 46 wpm
+   gemini-3.8-flash-tts: suspicious pace 40 wpm
+  voice s5: gemini-3.1-flash-tts-preview (Puck)
+  voice s5: 62.8s
+   gemini-3.8-flash-tts: suspicious pace 90 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 38 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 38 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 30 wpm
+  voice s6: gemini-3.1-flash-tts-preview (Puck)
+  voice s6: 57.7s
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+   gemini-3.8-flash-lite-tts: suspicious pace 106 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 106 wpm
+   gemini-3.8-flash-lite-tts: suspicious pace 101 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 101 wpm
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  !! Gemini TTS failed: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do; using the backup voice for this whole section
+  voice s7: backup voice (Puck)
+  voice s7: 43.4s
+  aligning captions (whisper)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  visuals s0: 15 beats
+  visuals s1: 15 beats
+  visuals s2: 14 beats
+  visuals s3: 14 beats
+  visuals s4: 16 beats
+  visuals s5: 13 beats
+  visuals s6: 12 beats
+  visuals s7: 9 beats
+  [gemini] gemini-3.8-flash ok (626 chars)
+  short 151-193s hook=40 Why Monogatari Never Gets Boring
+  short 222-259s hook=38 The Hidden Meaning Behind Monogatari's Monsters
+   gemini-3.1-flash-tts-preview: suspicious pace 99 wpm
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+   gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+   gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 23 wpm
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+   gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+  short hook tts fallback: Gemini TTS failed: gemini-3.8-flash-lite-tts: suspicious pace 22 wpm
+  short0: 49.9s
+   gemini-3.8-flash-tts: suspicious pace 23 wpm
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+   gemini-3.8-flash-lite-tts: suspicious pace 24 wpm
+  gemini tts retry in 15s: gemini-3.8-flash-lite-tts: suspicious pace 24 wpm
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  gemini tts retry in 65s: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  short hook tts fallback: Gemini TTS failed: gemini-3.8-flash-lite-tts: HTTP 429 {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do
+  short1: 44.6s
+Uploading media to Zernio
+Zernio post: 6b38d7676023c1342f05e8bf
+  WARNING: could not push the 'already uploaded' status for this title - if a run crashes before the final save step, it may get re-uploaded. Check topics.csv manually.
+Uploading media to Zernio
+Zernio post: 6b38d8ec54b0ad1a045a218c
+Uploading media to Zernio
+Zernio post: 6b38da226041fd89b5c1dd83
+DONE Monogatari Series Explained: Why It Works None
+result: success | Sat Jan  2 11:11:21 UTC 2027
